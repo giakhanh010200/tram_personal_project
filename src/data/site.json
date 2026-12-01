@@ -1,0 +1,11 @@
+{
+  "name": "Trâm Ngọc Trần",
+  "brand": "trammiee.",
+  "email": "hello@example.com",
+  "socials": [
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/" },
+    { "label": "Behance", "url": "https://www.behance.net/" },
+    { "label": "Instagram", "url": "https://www.instagram.com/" }
+  ],
+  "resumeUrl": "/files/tram-resume.pdf"
+}

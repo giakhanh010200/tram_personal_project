@@ -1,0 +1,25 @@
+{
+  "eyebrow": "A LITTLE ABOUT ME",
+  "title": "I’m Trâm. Nice to meet you.",
+  "description": "I’m a Digital Marketing professional drawn to the intersection of strategy, content and design. I believe effective creativity starts with understanding people, then earns its place through thoughtful execution and evidence.",
+  "values": [
+    {
+      "title": "Curiosity",
+      "text": "Asking questions, learning and exploring new perspectives."
+    },
+    {
+      "title": "Thoughtful creativity",
+      "text": "Creating with intention, purpose and audience experience in mind."
+    },
+    {
+      "title": "Growth mindset",
+      "text": "Using feedback and data as material for improvement."
+    },
+    {
+      "title": "Meaningful impact",
+      "text": "Prioritising work that creates practical value for people and teams."
+    }
+  ],
+  "image": "",
+  "imageAlt": "Portrait of Trâm"
+}

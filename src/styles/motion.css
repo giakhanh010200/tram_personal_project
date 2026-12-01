@@ -1,0 +1,3 @@
+/* Shared motion vocabulary. Keep signature scroll animations local to their sections. */
+[data-reveal]{will-change:transform,opacity}
+@media(prefers-reduced-motion:reduce){[data-reveal]{will-change:auto}}

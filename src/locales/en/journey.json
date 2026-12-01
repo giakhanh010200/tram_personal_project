@@ -1,0 +1,22 @@
+{
+  "eyebrow": "MY JOURNEY",
+  "title": "A work in progress.",
+  "description": "Milestones in education and work that have shaped my growth.",
+  "items": [
+    {
+      "year": "2026",
+      "title": "Digital Marketing & Creative",
+      "text": "Developing capabilities in content, social media, design and applied AI."
+    },
+    {
+      "year": "2024–2025",
+      "title": "Early career experiences",
+      "text": "Building practical experience through marketing projects and roles."
+    },
+    {
+      "year": "2020–2024",
+      "title": "University journey",
+      "text": "Completing an undergraduate degree and building a professional foundation."
+    }
+  ]
+}

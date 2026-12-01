@@ -1,0 +1,62 @@
+{
+  "eyebrow": "THE DETAILS",
+  "title": "Beyond my profile.",
+  "description": "A deeper reference for recruiters, collaborators and admission committees.",
+  "tabs": [
+    {
+      "label": "Education",
+      "items": [
+        {
+          "period": "2020–2024",
+          "title": "Bachelor’s Degree",
+          "place": "University · Vietnam",
+          "description": "Replace with the exact qualification, institution, discipline and dates."
+        }
+      ]
+    },
+    {
+      "label": "Experience",
+      "items": [
+        {
+          "period": "2025–Present",
+          "title": "Digital Marketing / Content",
+          "place": "Company name",
+          "description": "Describe scope, individual contribution and tools used."
+        }
+      ]
+    },
+    {
+      "label": "Projects",
+      "items": [
+        {
+          "period": "2026",
+          "title": "Selected portfolio projects",
+          "place": "Independent / Company",
+          "description": "Add objective, role, strategy, deliverables and verified outcomes."
+        }
+      ]
+    },
+    {
+      "label": "Certificates",
+      "items": [
+        {
+          "period": "YYYY",
+          "title": "Certificate name",
+          "place": "Issuing organisation",
+          "description": "Include only completed and verifiable credentials."
+        }
+      ]
+    },
+    {
+      "label": "Skills",
+      "items": [
+        {
+          "period": "Ongoing",
+          "title": "Capability groups",
+          "place": "Hands-on / Working knowledge",
+          "description": "State proficiency level and link relevant evidence."
+        }
+      ]
+    }
+  ]
+}

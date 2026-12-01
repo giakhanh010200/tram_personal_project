@@ -1,0 +1,19 @@
+{
+  "button": "Let’s Connect",
+  "eyebrow": "LET'S START A CONVERSATION",
+  "title": "Let's make something meaningful.",
+  "description": "Whether it is a role, a creative collaboration or an academic connection, I would love to hear from you.",
+  "name": "Your name",
+  "email": "Your email",
+  "purpose": "I'm reaching out about",
+  "purposeOptions": {
+    "work": "Work opportunity",
+    "collaboration": "Project collaboration",
+    "academic": "Academic connection",
+    "other": "Other"
+  },
+  "message": "Your message",
+  "send": "Compose email",
+  "note": "This form opens your default email app with your message prepared.",
+  "close": "Close contact window"
+}

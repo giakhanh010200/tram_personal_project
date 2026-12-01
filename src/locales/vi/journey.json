@@ -1,0 +1,22 @@
+{
+  "eyebrow": "MY JOURNEY",
+  "title": "A work in progress.",
+  "description": "Những cột mốc học tập và công việc tạo nên hành trình phát triển của tôi.",
+  "items": [
+    {
+      "year": "2026",
+      "title": "Digital Marketing & Creative",
+      "text": "Phát triển năng lực nội dung, social media, thiết kế và ứng dụng AI."
+    },
+    {
+      "year": "2024–2025",
+      "title": "Early career experiences",
+      "text": "Tích luỹ kinh nghiệm thực tế qua các dự án và vai trò marketing."
+    },
+    {
+      "year": "2020–2024",
+      "title": "University journey",
+      "text": "Hoàn thành chương trình Cử nhân và xây dựng nền tảng chuyên môn."
+    }
+  ]
+}

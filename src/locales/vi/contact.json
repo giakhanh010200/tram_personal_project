@@ -1,0 +1,19 @@
+{
+  "button": "Liên hệ",
+  "eyebrow": "LET'S START A CONVERSATION",
+  "title": "Mình cùng tạo nên điều ý nghĩa nhé.",
+  "description": "Dù là một cơ hội công việc, dự án cộng tác hay kết nối học thuật, mình luôn sẵn lòng lắng nghe.",
+  "name": "Tên của bạn",
+  "email": "Email liên hệ",
+  "purpose": "Bạn muốn kết nối về",
+  "purposeOptions": {
+    "work": "Cơ hội công việc",
+    "collaboration": "Dự án cộng tác",
+    "academic": "Kết nối học thuật",
+    "other": "Khác"
+  },
+  "message": "Lời nhắn",
+  "send": "Soạn email",
+  "note": "Biểu mẫu sẽ mở ứng dụng email mặc định của bạn để gửi tin nhắn.",
+  "close": "Đóng cửa sổ liên hệ"
+}

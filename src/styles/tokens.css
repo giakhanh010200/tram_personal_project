@@ -1,0 +1,14 @@
+:root {
+  --wine:#7A2438;
+  --rose:#B95F78;
+  --blue:#AFC8DF;
+  --blush:#EBC5C0;
+  --cream:#F7EFE8;
+  --ink:#1A1A1A;
+  --muted:#716b68;
+  --line:rgba(26,26,26,.14);
+  --font-display:"Poppins",sans-serif;
+  --font-body:"Inter",sans-serif;
+  --shadow-soft:0 20px 60px rgba(60,30,35,.10);
+  --container-max:1320px;
+}

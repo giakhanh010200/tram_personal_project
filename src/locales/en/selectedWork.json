@@ -1,0 +1,92 @@
+{
+  "eyebrow": "SELECTED WORK",
+  "title": "A few things I’ve made.",
+  "description": "A selection of projects. Replace demo copy with verifiable case studies before publishing.",
+  "projects": [
+    {
+      "title": "Social Media Content System",
+      "category": "Content Strategy",
+      "period": "2026",
+      "role": "Content & Social Media",
+      "outcome": "Built a content system organised by themes, formats and objectives.",
+      "id": "project-1",
+      "link": "",
+      "challenge": "The content operation needed a clearer structure aligned with communication goals and audience themes.",
+      "objective": "Build a content system that is easier to operate, measure and optimise.",
+      "strategy": "Organise content by pillars, audience, format and objective.",
+      "execution": "Plan, write, design and monitor content performance.",
+      "result": "Add verified metrics, contribution scope and delivery timeframe.",
+      "tools": [
+        "Content planning",
+        "Creative production",
+        "Analytics"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "Describe the project context, communication objectives and the scope of work you personally owned."
+        },
+        {
+          "type": "image",
+          "src": "/images/project-1-overview.png",
+          "alt": "Project content system overview",
+          "caption": "Content system overview",
+          "layout": "wide"
+        },
+        {
+          "type": "text",
+          "value": "Explain the approach, execution strategy and outcomes supported by verifiable data."
+        }
+      ]
+    },
+    {
+      "title": "Short-form Video Experiments",
+      "category": "Video & Creative",
+      "period": "2026",
+      "role": "Concept · Script · Edit",
+      "outcome": "Tested hooks, editing pace and storytelling for short-form video.",
+      "id": "project-2",
+      "link": "",
+      "challenge": "Short-form videos need to earn attention in the opening seconds and maintain a clear viewing rhythm.",
+      "objective": "Experiment with hooks, script structures and editing pace.",
+      "strategy": "Develop multiple hook directions, storytelling approaches and formats.",
+      "execution": "Create concepts, write scripts, edit and evaluate performance.",
+      "result": "Add verified views, retention and comparative results.",
+      "tools": [
+        "Content planning",
+        "Creative production",
+        "Analytics"
+      ]
+    },
+    {
+      "title": "Brand Communication Campaign",
+      "category": "Digital Campaign",
+      "period": "2025–2026",
+      "role": "Creative Execution",
+      "outcome": "Connected brand messaging with content and multi-platform experiences.",
+      "id": "project-3",
+      "link": "",
+      "challenge": "Brand messaging needed consistent expression across multiple touchpoints.",
+      "objective": "Connect brand objectives with a multi-platform content plan.",
+      "strategy": "Define messaging, creative concept and execution direction.",
+      "execution": "Coordinate content, visuals and communication formats.",
+      "result": "Add verified campaign outcomes and clearly attributed contributions.",
+      "tools": [
+        "Content planning",
+        "Creative production",
+        "Analytics"
+      ]
+    }
+  ],
+  "viewDetails": "View project details",
+  "viewCaseStudy": "View case study",
+  "visitProject": "Visit project",
+  "projectLinkUnavailable": "Project link coming soon",
+  "close": "Close",
+  "challenge": "The challenge",
+  "objective": "Objective",
+  "strategy": "Strategy",
+  "execution": "Execution",
+  "result": "Result",
+  "tools": "Tools & platforms"
+}

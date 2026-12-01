@@ -1,0 +1,92 @@
+{
+  "eyebrow": "SELECTED WORK",
+  "title": "A few things I’ve made.",
+  "description": "Một số dự án tiêu biểu. Hãy thay nội dung demo bằng case study có thể kiểm chứng trước khi xuất bản.",
+  "projects": [
+    {
+      "title": "Social Media Content System",
+      "category": "Content Strategy",
+      "period": "2026",
+      "role": "Content & Social Media",
+      "outcome": "Xây dựng hệ thống nội dung theo nhóm chủ đề, định dạng và mục tiêu.",
+      "id": "project-1",
+      "link": "",
+      "challenge": "Bối cảnh nội dung cần được hệ thống hoá theo mục tiêu truyền thông và từng nhóm chủ đề.",
+      "objective": "Xây dựng cấu trúc nội dung dễ vận hành, theo dõi và tối ưu.",
+      "strategy": "Phân nhóm nội dung theo pillar, đối tượng, định dạng và mục tiêu.",
+      "execution": "Lên kế hoạch, viết nội dung, thiết kế và theo dõi hiệu quả.",
+      "result": "Bổ sung số liệu thực tế, phạm vi đóng góp và thời gian triển khai đã xác minh.",
+      "tools": [
+        "Content planning",
+        "Creative production",
+        "Analytics"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "value": "Mô tả bối cảnh dự án, mục tiêu truyền thông và phạm vi công việc bạn trực tiếp phụ trách."
+        },
+        {
+          "type": "image",
+          "src": "/images/project-1-overview.png",
+          "alt": "Tổng quan hệ thống nội dung dự án",
+          "caption": "Tổng quan hệ thống nội dung",
+          "layout": "wide"
+        },
+        {
+          "type": "text",
+          "value": "Trình bày cách tiếp cận, chiến lược triển khai và kết quả có thể kiểm chứng bằng dữ liệu."
+        }
+      ]
+    },
+    {
+      "title": "Short-form Video Experiments",
+      "category": "Video & Creative",
+      "period": "2026",
+      "role": "Concept · Script · Edit",
+      "outcome": "Thử nghiệm hook, nhịp dựng và cách kể chuyện cho video ngắn.",
+      "id": "project-2",
+      "link": "",
+      "challenge": "Video ngắn cần thu hút người xem ngay từ những giây đầu và giữ nhịp xem hợp lý.",
+      "objective": "Thử nghiệm cách mở đầu, cấu trúc kịch bản và nhịp dựng.",
+      "strategy": "Phát triển nhiều hướng hook, storytelling và format video.",
+      "execution": "Lên concept, viết kịch bản, dựng và đánh giá hiệu suất.",
+      "result": "Bổ sung dữ liệu view, retention và kết quả so sánh thực tế.",
+      "tools": [
+        "Content planning",
+        "Creative production",
+        "Analytics"
+      ]
+    },
+    {
+      "title": "Brand Communication Campaign",
+      "category": "Digital Campaign",
+      "period": "2025–2026",
+      "role": "Creative Execution",
+      "outcome": "Kết nối thông điệp thương hiệu với nội dung và trải nghiệm đa nền tảng.",
+      "id": "project-3",
+      "link": "",
+      "challenge": "Thông điệp thương hiệu cần được thể hiện nhất quán trên nhiều điểm chạm.",
+      "objective": "Kết nối mục tiêu thương hiệu với kế hoạch nội dung đa nền tảng.",
+      "strategy": "Xác định thông điệp, concept sáng tạo và định hướng triển khai.",
+      "execution": "Phối hợp triển khai nội dung, hình ảnh và định dạng truyền thông.",
+      "result": "Bổ sung kết quả chiến dịch và phần việc cá nhân có thể xác minh.",
+      "tools": [
+        "Content planning",
+        "Creative production",
+        "Analytics"
+      ]
+    }
+  ],
+  "viewDetails": "Xem chi tiết dự án",
+  "viewCaseStudy": "Xem case study",
+  "visitProject": "Mở trang dự án",
+  "projectLinkUnavailable": "Chưa có liên kết dự án",
+  "close": "Đóng",
+  "challenge": "Thách thức",
+  "objective": "Mục tiêu",
+  "strategy": "Chiến lược",
+  "execution": "Triển khai",
+  "result": "Kết quả",
+  "tools": "Công cụ & nền tảng"
+}
