@@ -9,7 +9,7 @@ import plantIcon from "../../../assets/icons/plant.png";
 import sparklingIcon from "../../../assets/icons/sparkling.png";
 import { Orbit, SIDES } from "./Orbit";
 import SearchIntro from "./SearchIntro";
-import { CLOUD_IMAGES, SKY } from "./clouds";
+import { CLOUD_IMAGES, SKY } from "./Clouds";
 import "./section.css";
 
 const BADGE_ICONS = [notebookIcon, bulbIcon, rocketIcon, plantIcon];
