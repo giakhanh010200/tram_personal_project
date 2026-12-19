@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { createPortal } from "react-dom";
-import { ArrowUpRight, X } from "lucide-react";
-import SectionHeading from "../../common/SectionHeading";
-import "./section.css";
+import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
+import "./gallery.css";
+import "./modal.css";
 
 export default function SelectedWork() {
   const { t } = useTranslation("selectedWork");
@@ -31,48 +31,97 @@ export default function SelectedWork() {
 
   const closeModal = () => setSelectedProject(null);
 
+  const current = projects.findIndex((project) => project.title === selectedProject?.title);
+  const step = (direction) => setSelectedProject(projects[(current + direction + projects.length) % projects.length]);
+  const trackReading = (event) => {
+    const el = event.currentTarget;
+    const max = el.scrollHeight - el.clientHeight;
+    el.parentElement.style.setProperty("--read", max > 0 ? el.scrollTop / max : 0);
+  };
+
+  const reel = useRef(null);
+  const track = useRef(null);
+  const reduced = useReducedMotion();
+  const [distance, setDistance] = useState(0);
+  const { scrollYProgress } = useScroll({ target: reel, offset: ["start start", "end end"] });
+  const x = useTransform(scrollYProgress, (value) => -value * distance);
+  const wordX = useTransform(scrollYProgress, [0, 1], ["0%", "-60%"]);
+  const pinned = distance > 0;
+
+  // Chỉ ghim và trượt ngang trên màn hình lớn; điện thoại thì vuốt tay
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 992px)");
+    const measure = () => {
+      const row = track.current;
+      setDistance(query.matches && !reduced ? Math.max(0, row.scrollWidth - row.parentElement.clientWidth) : 0);
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(track.current);
+    query.addEventListener("change", measure);
+    window.addEventListener("resize", measure);
+    measure();
+    return () => {
+      observer.disconnect();
+      query.removeEventListener("change", measure);
+      window.removeEventListener("resize", measure);
+    };
+  }, [reduced]);
+
+  // Người dùng bàn phím: cuộn tới đúng dự án đang được focus
+  const reveal = (event) => {
+    if (!pinned || !event.target.matches(":focus-visible")) return;
+    const card = event.target.closest(".reel-card");
+    const offset = Math.min(distance, Math.max(0, card.offsetLeft - window.innerWidth * 0.2));
+    track.current.parentElement.scrollLeft = 0;
+    window.scrollTo({ top: reel.current.getBoundingClientRect().top + window.scrollY + offset });
+  };
+
   return (
     <section className="work-section section-pad" id="work">
-      <div className="container site-container">
-        <SectionHeading
-          eyebrow={t("eyebrow")}
-          title={t("title")}
-          description={t("description")}
-        />
+      <div className="reel" ref={reel} style={pinned ? { height: `calc(100vh + ${distance}px)` } : undefined}>
+        <div className={`reel-stage ${pinned ? "is-pinned" : ""}`}>
+          <motion.span className="reel-word" style={{ x: pinned ? wordX : 0 }} aria-hidden="true">
+            {t("eyebrow")} ✦ {t("eyebrow")}
+          </motion.span>
 
-        <div className="work-grid">
-          {projects.map((project, index) => (
-            <motion.article
-              className={`work-card work-card--${index + 1}`}
-              key={project.id || project.title}
-              whileHover={{ y: -5 }}
-              transition={{ duration: 0.25 }}
-            >
-              <button
-                type="button"
-                className="work-card-trigger"
-                onClick={() => setSelectedProject(project)}
-                aria-label={`${t("viewDetails", { defaultValue: "View project details" })}: ${project.title}`}
-              >
-                <div className="work-cover">
-                  {project.coverImage ? (
-                    <img src={project.coverImage} alt={project.coverAlt || project.title} />
-                  ) : (
-                    <span>PROJECT VISUAL {index + 1}</span>
-                  )}
-                  <span className="work-open-indicator">
-                    {t("viewCaseStudy", { defaultValue: "View case study" })} <ArrowUpRight size={17} />
-                  </span>
-                </div>
-                <div className="work-meta">
-                  <span>{project.category} · {project.period}</span>
-                  <h3>{project.title}</h3>
-                  <p>{project.outcome}</p>
-                  <small>{project.role}</small>
-                </div>
-              </button>
-            </motion.article>
-          ))}
+          <div className="reel-viewport">
+            <motion.div className="reel-track" ref={track} style={{ x: pinned ? x : 0 }}>
+              <header className="reel-intro">
+                <span className="eyebrow">{t("eyebrow")}</span>
+                <h2>{t("title")}</h2>
+                <p>{t("description")}</p>
+                <span className="reel-arrow" aria-hidden="true">→</span>
+              </header>
+
+              {projects.map((project, index) => (
+                <article className="reel-card" key={project.id || project.title}>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProject(project)}
+                    onFocus={reveal}
+                    aria-label={`${t("viewDetails", { defaultValue: "View project details" })}: ${project.title}`}
+                  >
+                    <span className="reel-cover">
+                      {project.coverImage ? (
+                        <img src={project.coverImage} alt={project.coverAlt || project.title} />
+                      ) : (
+                        <b aria-hidden="true">{String(index + 1).padStart(2, "0")}</b>
+                      )}
+                      <span className="reel-open">
+                        {t("viewCaseStudy", { defaultValue: "View case study" })} <ArrowUpRight size={17} />
+                      </span>
+                    </span>
+                    <span className="reel-meta">
+                      <small>{project.category} · {project.period}</small>
+                      <strong>{project.title}</strong>
+                      <span>{project.outcome}</span>
+                    </span>
+                  </button>
+                </article>
+              ))}
+            </motion.div>
+          </div>
+
         </div>
       </div>
 
@@ -94,10 +143,10 @@ export default function SelectedWork() {
               role="dialog"
               aria-modal="true"
               aria-labelledby="project-modal-title"
-              initial={{ opacity: 0, y: 35, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
+              initial={{ opacity: 0, y: 90, scale: 0.85, rotate: -4 }}
+              animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
               exit={{ opacity: 0, y: 20, scale: 0.98 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ type: "spring", stiffness: 210, damping: 22 }}
             >
               <div className="project-modal-toolbar">
                 {selectedProject.link ? (
@@ -126,7 +175,10 @@ export default function SelectedWork() {
                 </button>
               </div>
 
-              <div className="project-modal-scroll">
+              <i className="project-modal-progress" aria-hidden="true" />
+
+              {/* key: đổi dự án thì cuộn về đầu và chạy lại hiệu ứng */}
+              <div className="project-modal-scroll" key={selectedProject.title} onScroll={trackReading}>
                 <div className="project-modal-heading">
                   <span className="eyebrow">
                     {selectedProject.category} · {selectedProject.period}
@@ -136,13 +188,38 @@ export default function SelectedWork() {
                   {selectedProject.outcome && <p className="project-modal-outcome">{selectedProject.outcome}</p>}
                 </div>
 
+                {["client", "team", "timeline"].some((key) => selectedProject[key]) && (
+                  <dl className="project-modal-facts">
+                    {["client", "team", "timeline"].map((key) => selectedProject[key] ? (
+                      <div key={key}><dt>{t(key)}</dt><dd>{selectedProject[key]}</dd></div>
+                    ) : null)}
+                  </dl>
+                )}
+
+                {selectedProject.metrics?.some((metric) => metric.value) && (
+                  <div className="project-modal-metrics">
+                    {selectedProject.metrics.filter((metric) => metric.value).map((metric, index) => (
+                      <p key={index}><strong>{metric.value}</strong>{metric.label}</p>
+                    ))}
+                  </div>
+                )}
+
                 {selectedProject.coverImage && (
                   <div className="project-modal-cover">
                     <img src={selectedProject.coverImage} alt={selectedProject.coverAlt || selectedProject.title} />
                   </div>
                 )}
 
-                {Array.isArray(selectedProject.blocks) && selectedProject.blocks.length > 0 ? (
+                <div className="project-modal-details">
+                    {["challenge", "objective", "strategy", "execution", "result"].map((key) => selectedProject[key] ? (
+                      <article className="project-detail-block" key={key}>
+                        <h3>{t(key)}</h3>
+                        <p>{selectedProject[key]}</p>
+                      </article>
+                    ) : null)}
+                </div>
+
+                {selectedProject.blocks?.length > 0 && (
                   <div className="project-modal-content-blocks">
                     {selectedProject.blocks.map((block, index) => {
                       if (!block || typeof block !== "object") return null;
@@ -175,21 +252,6 @@ export default function SelectedWork() {
                       return null;
                     })}
                   </div>
-                ) : (
-                  <div className="project-modal-details">
-                    {[
-                      ["challenge", t("challenge", { defaultValue: "The challenge" })],
-                      ["objective", t("objective", { defaultValue: "Objective" })],
-                      ["strategy", t("strategy", { defaultValue: "Strategy" })],
-                      ["execution", t("execution", { defaultValue: "Execution" })],
-                      ["result", t("result", { defaultValue: "Result" })]
-                    ].map(([key, label]) => selectedProject[key] ? (
-                      <article className="project-detail-block" key={key}>
-                        <h3>{label}</h3>
-                        <p>{selectedProject[key]}</p>
-                      </article>
-                    ) : null)}
-                  </div>
                 )}
 
                 {Array.isArray(selectedProject.tools) && selectedProject.tools.length > 0 && (
@@ -199,6 +261,21 @@ export default function SelectedWork() {
                       {selectedProject.tools.map((tool) => <span key={tool}>{tool}</span>)}
                     </div>
                   </div>
+                )}
+
+                {projects.length > 1 && (
+                  <nav className="project-modal-nav">
+                    {[-1, 1].map((direction) => {
+                      const next = projects[(current + direction + projects.length) % projects.length];
+                      return (
+                        <button type="button" key={direction} onClick={() => step(direction)}>
+                          {direction < 0 && <ArrowLeft size={18} />}
+                          <span>{next?.title}</span>
+                          {direction > 0 && <ArrowRight size={18} />}
+                        </button>
+                      );
+                    })}
+                  </nav>
                 )}
               </div>
             </motion.section>

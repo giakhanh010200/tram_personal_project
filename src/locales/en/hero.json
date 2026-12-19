@@ -1,7 +1,30 @@
 {
-  "eyebrow": "TRÂM NGỌC TRẦN · DIGITAL MARKETING × CREATIVE",
-  "title": "A break",
-  "titleAccent": "makes me go further.",
-  "description": "I connect strategic thinking, intentional creativity and storytelling to turn ideas into meaningful experiences.",
-  "note": "Pause · Reflect · Create · Grow"
+  "eyebrow": "DIGITAL MARKETING × CREATIVE",
+  "headlineLine1": "MARKETER",
+  "headlineLine2": "WITH A",
+  "headlineLine3": "CREATIVE BRAIN.",
+  "description": "Connecting strategic thinking, creative execution and brand storytelling to create meaningful digital experiences.",
+  "moreAbout": "MORE ABOUT ME",
+  "note": "STRATEGY · CREATIVITY · STORYTELLING",
+  "visualWord": "IDEAS IN MOTION",
+  "scroll": {
+    "eyebrow": "KEEP EXPLORING",
+    "line1": "SCROLL TO",
+    "line2": "DISCOVER",
+    "ariaLabel": "Scroll down to discover more"
+  },
+  "tags": {
+    "strategy": "STRATEGY",
+    "content": "CONTENT",
+    "creative": "CREATIVE",
+    "digital": "DIGITAL"
+  },
+  "marquee": [
+    "MARKETER WITH A CREATIVE MIND.",
+    "TRÂM NGỌC TRẦN · DIGITAL MARKETING"
+  ],
+  "hint": "Move your cursor to transform",
+  "hintTouch": "Touch and drag to transform",
+  "downloadCv": "Download CV",
+  "figureAlt": "Portrait of Trâm Ngọc Trần"
 }

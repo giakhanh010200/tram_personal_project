@@ -1,22 +1,28 @@
 {
   "eyebrow": "MY JOURNEY",
-  "title": "A work in progress.",
-  "description": "Milestones in education and work that have shaped my growth.",
+  "title": "Still learning, still growing.",
+  "description": "From *classrooms* to *real work*, every milestone helps me *grow*.",
   "items": [
     {
       "year": "2026",
       "title": "Digital Marketing & Creative",
-      "text": "Developing capabilities in content, social media, design and applied AI."
+      "text": "Sharpening content, social media and design skills, with AI as a creative sidekick."
     },
     {
       "year": "2024–2025",
-      "title": "Early career experiences",
-      "text": "Building practical experience through marketing projects and roles."
+      "title": "First steps at work",
+      "text": "Turning theory into practice through real marketing projects and roles."
     },
     {
       "year": "2020–2024",
-      "title": "University journey",
-      "text": "Completing an undergraduate degree and building a professional foundation."
+      "title": "University years",
+      "text": "Earning my degree and laying the groundwork for what came next."
     }
+  ],
+  "badges": [
+    "Learning",
+    "Creating",
+    "Experimenting",
+    "Growing"
   ]
 }

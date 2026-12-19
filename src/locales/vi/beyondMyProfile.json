@@ -1,21 +1,21 @@
 {
-  "eyebrow": "THE DETAILS",
-  "title": "Beyond my profile.",
+  "eyebrow": "CHI TIẾT HƠN",
+  "title": "Ngoài hồ sơ của tôi.",
   "description": "Thông tin chi tiết dành cho nhà tuyển dụng, đối tác và hội đồng tuyển sinh.",
   "tabs": [
     {
-      "label": "Education",
+      "label": "Học vấn",
       "items": [
         {
           "period": "2020–2024",
-          "title": "Bachelor’s Degree",
-          "place": "University · Vietnam",
+          "title": "Bằng cử nhân",
+          "place": "Đại học · Việt Nam",
           "description": "Thay bằng tên bằng cấp, trường, chuyên ngành và thời gian chính xác."
         }
       ]
     },
     {
-      "label": "Experience",
+      "label": "Kinh nghiệm",
       "items": [
         {
           "period": "2025–Present",
@@ -26,7 +26,7 @@
       ]
     },
     {
-      "label": "Projects",
+      "label": "Dự án",
       "items": [
         {
           "period": "2026",
@@ -37,7 +37,7 @@
       ]
     },
     {
-      "label": "Certificates",
+      "label": "Chứng chỉ",
       "items": [
         {
           "period": "YYYY",
@@ -48,7 +48,7 @@
       ]
     },
     {
-      "label": "Skills",
+      "label": "Kỹ năng",
       "items": [
         {
           "period": "Ongoing",

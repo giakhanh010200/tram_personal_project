@@ -7,6 +7,7 @@ import "./styles/public.css";
 import "./styles/motion.css";
 import "./i18n";
 import App from "./App";
+import "./styles/sections.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>

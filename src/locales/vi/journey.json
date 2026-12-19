@@ -1,22 +1,28 @@
 {
-  "eyebrow": "MY JOURNEY",
-  "title": "A work in progress.",
-  "description": "Những cột mốc học tập và công việc tạo nên hành trình phát triển của tôi.",
+  "eyebrow": "HÀNH TRÌNH CỦA TÔI",
+  "title": "Vẫn đang học, vẫn đang lớn.",
+  "description": "Từ *giảng đường* đến *công việc*, mỗi cột mốc là một bước để tôi *lớn lên*.",
   "items": [
     {
       "year": "2026",
-      "title": "Digital Marketing & Creative",
-      "text": "Phát triển năng lực nội dung, social media, thiết kế và ứng dụng AI."
+      "title": "Digital Marketing & Sáng tạo",
+      "text": "Mài giũa kỹ năng nội dung, mạng xã hội và thiết kế, có AI làm bạn đồng hành sáng tạo."
     },
     {
       "year": "2024–2025",
-      "title": "Early career experiences",
-      "text": "Tích luỹ kinh nghiệm thực tế qua các dự án và vai trò marketing."
+      "title": "Những bước đầu đi làm",
+      "text": "Biến lý thuyết thành thực hành qua các dự án và vị trí marketing thực tế."
     },
     {
       "year": "2020–2024",
-      "title": "University journey",
-      "text": "Hoàn thành chương trình Cử nhân và xây dựng nền tảng chuyên môn."
+      "title": "Những năm đại học",
+      "text": "Hoàn thành tấm bằng đại học và đặt nền móng cho chặng đường tiếp theo."
     }
+  ],
+  "badges": [
+    "Học hỏi",
+    "Sáng tạo",
+    "Thử nghiệm",
+    "Phát triển"
   ]
 }

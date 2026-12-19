@@ -1,0 +1,60 @@
+/* Hero kiểu "biến hình": người ở lớp trước, chú gấu đỏ ở lớp sau */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.hero-section.hero-section--centered.hero-reveal { display: block; position: relative; height: 100svh; min-height: 620px; padding: 0; overflow: hidden; text-align: left; touch-action: pan-y; }
+
+.reveal-marquees { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -56%; z-index: 1; display: flex; flex-direction: column; gap: clamp(4px, 1.2vw, 18px); pointer-events: none; user-select: none; }
+.reveal-row { display: flex; width: max-content; white-space: nowrap; will-change: transform; }
+.reveal-row span { padding-right: .3em; font: 700 clamp(54px, 9.2vw, 160px)/1 var(--font-display); letter-spacing: -.035em; text-transform: uppercase; }
+.reveal-row--ghost span { color: rgba(122,36,56,.16); font-weight: 500; }
+.reveal-row--solid span { color: var(--wine); }
+.reveal-row--ghost { animation: revealLeft 40s linear infinite; }
+.reveal-row--solid { animation: revealRight 34s linear infinite; }
+@keyframes revealLeft { to { transform: translateX(-50%); } }
+@keyframes revealRight { from { transform: translateX(-50%); } }
+
+.reveal-figure { position: absolute; left: 50%; bottom: 0; z-index: 2; translate: -50% 0; height: min(92svh, 125vw); aspect-ratio: 4 / 5; pointer-events: none; }
+.reveal-figure img, .reveal-figure canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.reveal-figure img { opacity: 0; }
+.reveal-figure canvas { opacity: 0; transition: opacity .8s; }
+.reveal-figure canvas.ready { opacity: 1; }
+
+.reveal-ui { position: absolute; inset: auto 0 0; z-index: 3; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: clamp(20px, 3vw, 44px); pointer-events: none; }
+.reveal-actions { display: flex; flex-wrap: wrap; gap: 12px; pointer-events: auto; }
+.reveal-hint { display: flex; align-items: center; gap: 10px; margin: 0; padding: 10px 18px; border-radius: 50px; font-size: .9rem; font-weight: 600; color: var(--wine); background: rgba(255,255,255,.88);  }
+.reveal-hint i { width: 8px; height: 8px; border-radius: 50%; background: var(--rose); animation: hintPulse 1.6s ease-in-out infinite; }
+@keyframes hintPulse { 50% { scale: 1.8; opacity: .4; } }
+
+@media (max-width: 767px) {
+  .reveal-figure { height: auto; width: min(150vw, 62svh); }
+  .reveal-ui { flex-direction: column-reverse; align-items: center; }
+  .reveal-marquees { translate: 0 -64%; }
+}
+@media (prefers-reduced-motion: reduce) { .reveal-row { animation-duration: 160s; } .reveal-hint i { animation: none; } }
+
+/* ===== Nền nhẹ: chỉ dùng gradient mềm và transform, không blur động ===== */
+.hero-reveal { isolation: isolate; }
+.reveal-bg { --morph: 0; position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.reveal-blob { position: absolute; border-radius: 50%; will-change: transform; animation: blobDrift 18s ease-in-out infinite alternate; }
+.reveal-blob--1 { width: 54vw; height: 54vw; left: -14vw; top: -14vh; background: radial-gradient(closest-side, rgba(243,185,189,.95), rgba(243,185,189,0)); }
+.reveal-blob--2 { width: 50vw; height: 50vw; right: -12vw; top: 4vh; background: radial-gradient(closest-side, rgba(175,200,223,.95), rgba(175,200,223,0)); animation-duration: 23s; }
+.reveal-blob--3 { width: 46vw; height: 46vw; left: 27vw; bottom: -26vh; background: radial-gradient(closest-side, rgba(229,154,176,.9), rgba(229,154,176,0)); animation-duration: 20s; animation-delay: -6s; }
+@keyframes blobDrift { to { transform: translate(6vw, -5vh) scale(1.15); } }
+
+/* tông ấm của chú gấu: chỉ đổi độ đậm, không dùng filter */
+.reveal-warm { position: absolute; inset: 0; opacity: var(--morph); background: radial-gradient(circle at 50% 62%, rgba(255,128,72,.5), rgba(214,64,70,.28) 40%, transparent 72%); }
+
+/* tia nắng tĩnh sau lưng nhân vật */
+.reveal-rays { position: absolute; left: 50%; top: 56%; width: 110vmax; height: 110vmax; translate: -50% -50%; border-radius: 50%; opacity: .55;
+  background: repeating-conic-gradient(from 0deg, rgba(255,255,255,.6) 0 5deg, transparent 5deg 18deg);
+  -webkit-mask-image: radial-gradient(circle, transparent 14%, #000 22%, transparent 55%); mask-image: radial-gradient(circle, transparent 14%, #000 22%, transparent 55%); }
+
+.reveal-ring { position: absolute; left: 50%; top: 52%; width: min(76vh, 70vw); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: 2px dashed rgba(122,36,56,.28); will-change: transform; animation: ringSpin 60s linear infinite; }
+@keyframes ringSpin { to { rotate: -360deg; } }
+
+/* dấu phân cách giữa các cụm chữ chạy, vẽ bằng CSS */
+.reveal-row span::after { content: ""; display: inline-block; width: .16em; height: .16em; margin-left: .35em; border-radius: 50%; background: currentColor; vertical-align: .22em; }
+@media (prefers-reduced-motion: reduce) { .reveal-blob, .reveal-ring { animation: none; } }
+
+/* bỏ đổ bóng động trên các icon bay cho nhẹ máy */
+.hero-reveal .hero-flyers i { filter: none; will-change: transform; }

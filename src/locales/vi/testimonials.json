@@ -1,7 +1,11 @@
 {
-  "eyebrow": "WORDS THAT STAY",
+  "eyebrow": "LỜI NHẮN Ở LẠI",
   "title": "Những điều được sẻ chia",
   "items": [],
   "empty": "Những lời nhận xét chân thực từ người từng đồng hành sẽ được cập nhật tại đây.",
-  "signoff": "Every collaboration leaves a story."
+  "signoff": "Mỗi lần hợp tác đều để lại một câu chuyện.",
+  "thanks": "Cảm ơn bạn đã ghé qua",
+  "ctaTitle": "Mình rất muốn nghe bạn nói gì.",
+  "cta": "Gửi lời nhắn",
+  "hint": "Chỗ trống này đang chờ lời nhắn của bạn"
 }

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, X, Send } from "lucide-react";
+import { ArrowUpRight, X, Send, ChevronDown } from "lucide-react";
 import { LANGUAGES } from "../../config/languages";
 import site from "../../data/site.json";
 import "./Header/header.css";
@@ -35,7 +35,8 @@ export default function Header() {
   const links = [
     ["about", t("header:about")],
     ["journey", t("header:journey")],
-    ["work", t("header:work")]
+    ["work", t("header:work")],
+    ["testimonials", t("header:testimonials")]
   ];
 
   const updateField = (event) => {
@@ -76,17 +77,23 @@ export default function Header() {
             </div>
 
             <div className="header-actions">
-              <div className="language-switch" aria-label="Language">
-                {LANGUAGES.map((lang) => (
-                  <button
-                    type="button"
-                    key={lang.code}
-                    className={i18n.language === lang.code ? "active" : ""}
-                    onClick={() => i18n.changeLanguage(lang.code)}
-                  >
-                    {lang.label}
-                  </button>
-                ))}
+              <div className="language-select-wrap">
+                <select
+                  className="language-select"
+                  value={i18n.resolvedLanguage || i18n.language}
+                  onChange={(event) => i18n.changeLanguage(event.target.value)}
+                  aria-label={t("header:language")}
+                >
+                  {LANGUAGES.map((lang) => (
+                    <option key={lang.code} value={lang.code}>
+                      {lang.name}
+                    </option>
+                  ))}
+                </select>
+
+                <span className="language-select-arrow" aria-hidden="true">
+                  <ChevronDown size={13} />
+                </span>
               </div>
               <button className="header-cta" type="button" onClick={() => { setOpen(false); setContactOpen(true); }}>
                 {t("contact:button")} <ArrowUpRight size={15} />

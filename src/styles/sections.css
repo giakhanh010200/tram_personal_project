@@ -1,0 +1,81 @@
+/* Đồng bộ các section theo Hero: nền sáng, chữ ink/wine, vật thể kính, thẻ bo tròn. */
+.section-pad.section-pad{min-height:auto;display:block;overflow:hidden;color:var(--ink);padding:clamp(88px,10vw,140px) 0;
+  background:radial-gradient(ellipse at 88% 10%,rgba(175,200,223,.45),transparent 34%),radial-gradient(ellipse at 6% 90%,rgba(235,197,192,.5),transparent 32%)}
+.section-pad.section-pad::after{display:none}
+
+.section-decor{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.section-decor i{animation:decorFloat 10s ease-in-out infinite alternate}
+.section-decor i:nth-child(1){left:6%;top:14%;width:58px;height:58px}
+.section-decor i:nth-child(2){left:93%;top:28%;width:76px;height:76px;animation-duration:13s}
+.section-decor i:nth-child(3){left:91%;top:88%;width:40px;height:40px;animation-duration:8s}
+@keyframes decorFloat{to{transform:translate(18px,-30px) rotate(28deg)}}
+
+/* Tiêu đề: cùng nhịp chữ với Hero */
+.section-pad :is(.section-heading,.about-manifesto,.education-journey-intro){max-width:900px;min-height:0;margin:0 auto 56px;padding:0;text-align:center;display:flex;flex-direction:column;align-items:center}
+.section-pad :is(h2,.about-manifesto h2,.education-journey-intro h2){max-width:900px;margin:22px auto;text-align:center;color:var(--ink);font:700 clamp(2.4rem,5.5vw,4.8rem)/1.15 var(--font-display);letter-spacing:-.025em}
+.why-section .container,.testimonials-section .container{text-align:center}
+.section-pad .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--wine)}
+.section-pad .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--wine)}
+.section-pad :is(h3,b){color:var(--ink)}
+.section-pad :is(p,small){color:var(--body-copy)}
+.section-pad :is(.about-side-note,.about-signature,.about-photo-caption,.about-photo-index,.about-values-heading,.value-list span,.work-meta>span,.education-journey-year,.education-journey-type,.education-journey-place,.why-grid article>span,.testimonial-signoff){color:var(--wine)}
+
+/* Thẻ kính */
+.section-pad :is(.value-list>article,.value-list>div,.education-journey-content,.why-grid article,.testimonial-grid blockquote,.testimonial-empty,.work-card){text-align:left;padding:24px;border:1px solid rgba(255,255,255,.9);border-radius:22px;background:rgba(255,255,255,.52);box-shadow:0 18px 45px rgba(122,36,56,.09)}
+.section-pad .testimonial-empty{margin:0 auto}
+.section-pad .testimonial-grid blockquote>p{color:#603447}
+
+/* Riêng từng section */
+.about-section .about-image-placeholder{color:var(--wine);border-radius:28px;background:linear-gradient(135deg,#fff,var(--blush) 55%,var(--blue))}
+.education-journey-section .education-journey-timeline{margin-inline:auto;max-width:1000px}
+.education-journey-section .education-journey-timeline::before{background:linear-gradient(var(--rose),rgba(185,95,120,.08))}
+.education-journey-section .education-journey-node i{background:var(--wine);box-shadow:0 0 0 8px rgba(122,36,56,.1)}
+.education-journey-section .education-journey-stamp{align-self:center;color:var(--wine);background:#fff8;border-color:rgba(122,36,56,.2)}
+.work-section .work-cover{border-radius:16px;overflow:hidden}
+.work-section .work-meta h3{color:var(--ink)}
+
+@media(max-width:767px){
+  .section-decor i:nth-child(n+2){display:none}
+  .section-pad .work-grid{grid-template-columns:1fr}
+  .section-pad .work-card:nth-child(3n){grid-template-columns:1fr}
+  .section-pad .education-journey-timeline::before,.section-pad .education-journey-node{display:none}
+  .section-pad .education-journey-item{grid-template-columns:1fr;gap:10px}
+}
+@media(prefers-reduced-motion:reduce){.section-decor i{animation:none}}
+
+h1,h2,h3,.section-pad b{font-weight:700!important}
+
+/* ===== Hiệu ứng ===== */
+/* Tiêu đề đổi màu gradient */
+.section-pad.section-pad h2{background:linear-gradient(100deg,var(--ink) 30%,var(--wine),var(--rose),var(--ink) 70%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:fxShine 8s linear infinite}
+@keyframes fxShine{to{background-position:-250% 0}}
+
+/* Hiện dần khi cuộn tới, dùng translate/scale để không đụng transform sẵn có */
+[data-fx]{opacity:0;translate:0 60px;scale:.94;filter:blur(8px)}
+[data-fx="in"]{opacity:1;translate:0;scale:1;filter:none;transition:opacity .8s var(--d),translate .9s cubic-bezier(.16,1,.3,1) var(--d),scale .9s cubic-bezier(.16,1,.3,1) var(--d),filter .8s var(--d),box-shadow .3s,rotate .2s}
+.education-journey-item:nth-child(even) [data-fx="out"],.why-grid [data-fx="out"]:nth-child(even){translate:60px 40px}
+
+/* Ánh sáng đi theo chuột + nghiêng 3D */
+[data-glow]{position:relative;rotate:x var(--rx,0deg)}
+[data-glow]::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(240px circle at var(--mx) var(--my),rgba(185,95,120,.22),transparent 70%)}
+[data-glow]:hover{box-shadow:0 26px 60px rgba(122,36,56,.2)}
+[data-glow]:hover::after{opacity:1}
+
+/* Thanh tiến độ cuộn trang */
+.fx-progress{position:fixed;top:0;left:0;z-index:1500;width:100%;height:3px;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--wine),var(--rose),var(--blue))}
+
+@media(prefers-reduced-motion:reduce){[data-fx]{opacity:1;translate:none;scale:none;filter:none}.section-pad h2{animation:none!important}}
+
+/* ===== Chuyển cảnh liền mạch: nền mỗi section tan dần ở mép, để lộ chung nền body ===== */
+.hero-section.hero-section--centered{background:none}
+.hero-section.hero-section--centered::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 76% 42%,rgba(185,95,120,.2),transparent 31%),radial-gradient(ellipse at 88% 12%,rgba(175,200,223,.72),transparent 34%),radial-gradient(ellipse at 10% 80%,rgba(235,197,192,.68),transparent 32%);
+  -webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.hero-section .hero-floating-background{-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+
+.section-pad.section-pad.section-pad{background:none}
+.section-pad.section-pad.section-pad::after{content:"";display:block;position:absolute;inset:0;z-index:-2;pointer-events:none;opacity:1;animation:none;
+  background:radial-gradient(ellipse at 88% 30%,rgba(175,200,223,.45),transparent 34%),radial-gradient(ellipse at 6% 75%,rgba(235,197,192,.5),transparent 32%);
+  -webkit-mask-image:linear-gradient(transparent,#000 220px,#000 calc(100% - 220px),transparent);mask-image:linear-gradient(transparent,#000 220px,#000 calc(100% - 220px),transparent)}
+/* Chấm bi của About (trước đó bị nền chung đè mất) */
+.about-section.section-pad.section-pad::after{background:radial-gradient(rgba(122,36,56,.15) 1px,transparent 1.5px) 0 0/24px 24px,radial-gradient(ellipse at 88% 30%,rgba(175,200,223,.55),transparent 40%),radial-gradient(ellipse at 6% 75%,rgba(235,197,192,.55),transparent 40%)}

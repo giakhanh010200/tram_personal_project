@@ -4,13 +4,32 @@
   "description": "A selection of projects. Replace demo copy with verifiable case studies before publishing.",
   "projects": [
     {
+      "id": "project-1",
       "title": "Social Media Content System",
       "category": "Content Strategy",
       "period": "2026",
       "role": "Content & Social Media",
       "outcome": "Built a content system organised by themes, formats and objectives.",
-      "id": "project-1",
       "link": "",
+      "client": "",
+      "team": "",
+      "timeline": "",
+      "coverImage": "",
+      "coverAlt": "",
+      "metrics": [
+        {
+          "value": "",
+          "label": ""
+        },
+        {
+          "value": "",
+          "label": ""
+        },
+        {
+          "value": "",
+          "label": ""
+        }
+      ],
       "challenge": "The content operation needed a clearer structure aligned with communication goals and audience themes.",
       "objective": "Build a content system that is easier to operate, measure and optimise.",
       "strategy": "Organise content by pillars, audience, format and objective.",
@@ -36,17 +55,90 @@
         {
           "type": "text",
           "value": "Explain the approach, execution strategy and outcomes supported by verifiable data."
+        },
+        {
+          "_hint": "Heading: Audience insight",
+          "type": "heading",
+          "value": ""
+        },
+        {
+          "_hint": "Paragraph: Audience insight",
+          "type": "text",
+          "value": ""
+        },
+        {
+          "_hint": "Research / moodboard",
+          "type": "image",
+          "src": "",
+          "alt": "",
+          "caption": "",
+          "layout": "wide"
+        },
+        {
+          "_hint": "Heading: Idea & message",
+          "type": "heading",
+          "value": ""
+        },
+        {
+          "_hint": "Paragraph: Idea & message",
+          "type": "text",
+          "value": ""
+        },
+        {
+          "_hint": "Portrait artwork",
+          "type": "image",
+          "src": "",
+          "alt": "",
+          "caption": "",
+          "layout": "portrait"
+        },
+        {
+          "_hint": "Heading: What I learned",
+          "type": "heading",
+          "value": ""
+        },
+        {
+          "_hint": "Paragraph: What I learned",
+          "type": "text",
+          "value": ""
+        },
+        {
+          "_hint": "Results / report",
+          "type": "image",
+          "src": "",
+          "alt": "",
+          "caption": "",
+          "layout": "full"
         }
       ]
     },
     {
+      "id": "project-2",
       "title": "Short-form Video Experiments",
       "category": "Video & Creative",
       "period": "2026",
       "role": "Concept · Script · Edit",
       "outcome": "Tested hooks, editing pace and storytelling for short-form video.",
-      "id": "project-2",
       "link": "",
+      "client": "",
+      "team": "",
+      "timeline": "",
+      "coverImage": "",
+      "coverAlt": "",
+      "metrics": [
+        {
+          "value": "",
+          "label": ""
+        },
+        {
+          "value": "",
+          "label": ""
+        },
+        {
+          "value": "",
+          "label": ""
+        }
+      ],
       "challenge": "Short-form videos need to earn attention in the opening seconds and maintain a clear viewing rhythm.",
       "objective": "Experiment with hooks, script structures and editing pace.",
       "strategy": "Develop multiple hook directions, storytelling approaches and formats.",
@@ -56,16 +148,91 @@
         "Content planning",
         "Creative production",
         "Analytics"
+      ],
+      "blocks": [
+        {
+          "_hint": "Heading: Audience insight",
+          "type": "heading",
+          "value": ""
+        },
+        {
+          "_hint": "Paragraph: Audience insight",
+          "type": "text",
+          "value": ""
+        },
+        {
+          "_hint": "Research / moodboard",
+          "type": "image",
+          "src": "",
+          "alt": "",
+          "caption": "",
+          "layout": "wide"
+        },
+        {
+          "_hint": "Heading: Idea & message",
+          "type": "heading",
+          "value": ""
+        },
+        {
+          "_hint": "Paragraph: Idea & message",
+          "type": "text",
+          "value": ""
+        },
+        {
+          "_hint": "Portrait artwork",
+          "type": "image",
+          "src": "",
+          "alt": "",
+          "caption": "",
+          "layout": "portrait"
+        },
+        {
+          "_hint": "Heading: What I learned",
+          "type": "heading",
+          "value": ""
+        },
+        {
+          "_hint": "Paragraph: What I learned",
+          "type": "text",
+          "value": ""
+        },
+        {
+          "_hint": "Results / report",
+          "type": "image",
+          "src": "",
+          "alt": "",
+          "caption": "",
+          "layout": "full"
+        }
       ]
     },
     {
+      "id": "project-3",
       "title": "Brand Communication Campaign",
       "category": "Digital Campaign",
       "period": "2025–2026",
       "role": "Creative Execution",
       "outcome": "Connected brand messaging with content and multi-platform experiences.",
-      "id": "project-3",
       "link": "",
+      "client": "",
+      "team": "",
+      "timeline": "",
+      "coverImage": "",
+      "coverAlt": "",
+      "metrics": [
+        {
+          "value": "",
+          "label": ""
+        },
+        {
+          "value": "",
+          "label": ""
+        },
+        {
+          "value": "",
+          "label": ""
+        }
+      ],
       "challenge": "Brand messaging needed consistent expression across multiple touchpoints.",
       "objective": "Connect brand objectives with a multi-platform content plan.",
       "strategy": "Define messaging, creative concept and execution direction.",
@@ -75,6 +242,62 @@
         "Content planning",
         "Creative production",
         "Analytics"
+      ],
+      "blocks": [
+        {
+          "_hint": "Heading: Audience insight",
+          "type": "heading",
+          "value": ""
+        },
+        {
+          "_hint": "Paragraph: Audience insight",
+          "type": "text",
+          "value": ""
+        },
+        {
+          "_hint": "Research / moodboard",
+          "type": "image",
+          "src": "",
+          "alt": "",
+          "caption": "",
+          "layout": "wide"
+        },
+        {
+          "_hint": "Heading: Idea & message",
+          "type": "heading",
+          "value": ""
+        },
+        {
+          "_hint": "Paragraph: Idea & message",
+          "type": "text",
+          "value": ""
+        },
+        {
+          "_hint": "Portrait artwork",
+          "type": "image",
+          "src": "",
+          "alt": "",
+          "caption": "",
+          "layout": "portrait"
+        },
+        {
+          "_hint": "Heading: What I learned",
+          "type": "heading",
+          "value": ""
+        },
+        {
+          "_hint": "Paragraph: What I learned",
+          "type": "text",
+          "value": ""
+        },
+        {
+          "_hint": "Results / report",
+          "type": "image",
+          "src": "",
+          "alt": "",
+          "caption": "",
+          "layout": "full"
+        }
       ]
     }
   ],
@@ -88,5 +311,8 @@
   "strategy": "Strategy",
   "execution": "Execution",
   "result": "Result",
-  "tools": "Tools & platforms"
+  "tools": "Tools & platforms",
+  "client": "Client",
+  "team": "Team",
+  "timeline": "Timeline"
 }

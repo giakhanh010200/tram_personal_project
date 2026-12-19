@@ -3,5 +3,9 @@
   "title": "A few words that stay",
   "items": [],
   "empty": "Thoughtful words from people I've worked with will find their place here.",
-  "signoff": "Every collaboration leaves a story."
+  "signoff": "Every collaboration leaves a story.",
+  "thanks": "Thanks for stopping by",
+  "ctaTitle": "I’d love to hear from you.",
+  "cta": "Send a message",
+  "hint": "This spot is waiting for your words"
 }
