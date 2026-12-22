@@ -4,15 +4,24 @@
   "items": [
     {
       "title": "Nghĩ có chiến lược",
-      "text": "Bắt đầu từ mục tiêu, insight và bối cảnh thay vì chỉ chạy theo định dạng."
+      "text": "Bắt đầu từ mục tiêu, insight và bối cảnh thay vì chỉ chạy theo định dạng.",
+      "activities": [
+        "Hoạt động minh chứng (cập nhật sau)"
+      ]
     },
     {
       "title": "Làm có chủ đích",
-      "text": "Mỗi lựa chọn nội dung và hình ảnh đều cần phục vụ một thông điệp rõ ràng."
+      "text": "Mỗi lựa chọn nội dung và hình ảnh đều cần phục vụ một thông điệp rõ ràng.",
+      "activities": [
+        "Hoạt động minh chứng (cập nhật sau)"
+      ]
     },
     {
       "title": "Học không ngừng",
-      "text": "Chủ động học hỏi, thử nghiệm và điều chỉnh dựa trên phản hồi thực tế."
+      "text": "Chủ động học hỏi, thử nghiệm và điều chỉnh dựa trên phản hồi thực tế.",
+      "activities": [
+        "Hoạt động minh chứng (cập nhật sau)"
+      ]
     }
   ]
 }

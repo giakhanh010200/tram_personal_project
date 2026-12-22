@@ -15,5 +15,16 @@
   "message": "Your message",
   "send": "Compose email",
   "note": "This form opens your default email app with your message prepared.",
-  "close": "Close contact window"
+  "close": "Close contact window",
+  "orEmail": "Or write to me directly",
+  "copyEmail": "Copy",
+  "copied": "Copied",
+  "channels": {
+    "email": "Email",
+    "phone": "Phone",
+    "location": "Based in"
+  },
+  "followMe": "Find me on",
+  "availability": "",
+  "behanceNote": "see more projects"
 }

@@ -59,3 +59,6 @@
 
 @media (max-width: 767px) { .note-line { flex-wrap: wrap; gap: 36px 16px; margin-bottom: 60px; } .note-rope { display: none; } .note-hang { margin-top: 0 !important; } .reaction:nth-child(even) { display: none; } }
 @media (prefers-reduced-motion: reduce) { .note-hang { animation: none; transition: none; } }
+.note-stars{display:block;margin-bottom:10px;color:var(--wine);letter-spacing:3px}
+.note-tags{display:flex;flex-wrap:wrap;gap:6px}
+.note-tags span{padding:3px 10px;border-radius:50px;background:rgba(255,255,255,.75);font-size:.75rem}

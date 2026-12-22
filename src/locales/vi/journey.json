@@ -6,12 +6,18 @@
     {
       "year": "2026",
       "title": "Digital Marketing & Sáng tạo",
-      "text": "Mài giũa kỹ năng nội dung, mạng xã hội và thiết kế, có AI làm bạn đồng hành sáng tạo."
+      "text": "Mài giũa kỹ năng nội dung, mạng xã hội và thiết kế, có AI làm bạn đồng hành sáng tạo.",
+      "place": "Tên công ty · Vị trí",
+      "lesson": "",
+      "result": ""
     },
     {
       "year": "2024–2025",
       "title": "Những bước đầu đi làm",
-      "text": "Biến lý thuyết thành thực hành qua các dự án và vị trí marketing thực tế."
+      "text": "Biến lý thuyết thành thực hành qua các dự án và vị trí marketing thực tế.",
+      "place": "Tên công ty · Vị trí",
+      "lesson": "",
+      "result": ""
     },
     {
       "year": "2020–2024",
@@ -24,5 +30,7 @@
     "Sáng tạo",
     "Thử nghiệm",
     "Phát triển"
-  ]
+  ],
+  "lessonLabel": "Bài học",
+  "resultLabel": "Thành tích"
 }

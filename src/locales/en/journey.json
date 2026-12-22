@@ -6,12 +6,18 @@
     {
       "year": "2026",
       "title": "Digital Marketing & Creative",
-      "text": "Sharpening content, social media and design skills, with AI as a creative sidekick."
+      "text": "Sharpening content, social media and design skills, with AI as a creative sidekick.",
+      "place": "Company · Position",
+      "lesson": "",
+      "result": ""
     },
     {
       "year": "2024–2025",
       "title": "First steps at work",
-      "text": "Turning theory into practice through real marketing projects and roles."
+      "text": "Turning theory into practice through real marketing projects and roles.",
+      "place": "Company · Position",
+      "lesson": "",
+      "result": ""
     },
     {
       "year": "2020–2024",
@@ -24,5 +30,7 @@
     "Creating",
     "Experimenting",
     "Growing"
-  ]
+  ],
+  "lessonLabel": "Lesson",
+  "resultLabel": "Achievement"
 }

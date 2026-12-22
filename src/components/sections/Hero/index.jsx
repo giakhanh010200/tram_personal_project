@@ -97,6 +97,7 @@ export default function Hero() {
           <Button href={site.resumeUrl} variant="text" download>
             {t("downloadCv")}
           </Button>
+          <Button href="#testimonials" variant="text">{t("workStyle")}</Button>
         </div>
         <p className="reveal-hint"><i />{t(touch ? "hintTouch" : "hint")}</p>
       </div>

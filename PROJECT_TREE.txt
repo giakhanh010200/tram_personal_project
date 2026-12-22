@@ -1,110 +1,124 @@
 trammiee-react-landing/
-  ├── PROJECT_TREE.txt
-  ├── README.md
-  ├── index.html
-  ├── package.json
-    ├── src/App.jsx
-        ├── src/assets/fonts/README.md
-        ├── src/assets/icons/README.md
-        ├── src/assets/images/README.md
-        ├── src/components/common/Button.jsx
-        ├── src/components/common/Container.jsx
-        ├── src/components/common/SectionHeading.jsx
-        ├── src/components/common/SocialLinks.jsx
-          ├── src/components/layout/Footer/footer.css
-        ├── src/components/layout/Footer.jsx
-          ├── src/components/layout/Header/header.css
-        ├── src/components/layout/Header.jsx
-          ├── src/components/sections/About/index.jsx
-          ├── src/components/sections/About/section.css
-        ├── src/components/sections/About.jsx
-          ├── src/components/sections/BeyondMyProfile/index.jsx
-          ├── src/components/sections/BeyondMyProfile/section.css
-          ├── src/components/sections/BeyondMyProfile/section.js
-        ├── src/components/sections/BeyondMyProfile.jsx
-          ├── src/components/sections/BeyondTheWork/index.jsx
-          ├── src/components/sections/BeyondTheWork/section.css
-        ├── src/components/sections/BeyondTheWork.jsx
-          ├── src/components/sections/FinalCTA/index.jsx
-          ├── src/components/sections/FinalCTA/section.css
-        ├── src/components/sections/FinalCTA.jsx
-          ├── src/components/sections/Hero/index.jsx
-          ├── src/components/sections/Hero/section.css
-        ├── src/components/sections/Hero.jsx
-          ├── src/components/sections/Insight/index.jsx
-          ├── src/components/sections/Insight/section.css
-        ├── src/components/sections/Insight.jsx
-          ├── src/components/sections/Journey/index.jsx
-          ├── src/components/sections/Journey/section.css
-        ├── src/components/sections/Journey.jsx
-          ├── src/components/sections/Process/index.jsx
-          ├── src/components/sections/Process/section.css
-          ├── src/components/sections/Process/section.js
-        ├── src/components/sections/Process.jsx
-          ├── src/components/sections/ProofOfValue/index.jsx
-          ├── src/components/sections/ProofOfValue/section.css
-        ├── src/components/sections/ProofOfValue.jsx
-          ├── src/components/sections/SelectedWork/index.jsx
-          ├── src/components/sections/SelectedWork/section.css
-          ├── src/components/sections/SelectedWork/section.js
-        ├── src/components/sections/SelectedWork.jsx
-          ├── src/components/sections/Skills/index.jsx
-          ├── src/components/sections/Skills/section.css
-          ├── src/components/sections/Skills/section.js
-        ├── src/components/sections/Skills.jsx
-          ├── src/components/sections/Testimonials/index.jsx
-          ├── src/components/sections/Testimonials/section.css
-          ├── src/components/sections/Testimonials/section.js
-        ├── src/components/sections/Testimonials.jsx
-          ├── src/components/sections/USP/index.jsx
-          ├── src/components/sections/USP/section.css
-        ├── src/components/sections/USP.jsx
-          ├── src/components/sections/WhyMe/index.jsx
-          ├── src/components/sections/WhyMe/section.css
-        ├── src/components/sections/WhyMe.jsx
-      ├── src/config/languages.js
-      ├── src/data/site.json
-      ├── src/hooks/usePointer.js
-      ├── src/hooks/useReducedMotion.js
-      ├── src/hooks/useScrollProgress.js
-    ├── src/i18n.js
-        ├── src/locales/en/about.json
-        ├── src/locales/en/beyondMyProfile.json
-        ├── src/locales/en/beyondTheWork.json
-        ├── src/locales/en/common.json
-        ├── src/locales/en/finalCTA.json
-        ├── src/locales/en/footer.json
-        ├── src/locales/en/header.json
-        ├── src/locales/en/hero.json
-        ├── src/locales/en/insight.json
-        ├── src/locales/en/journey.json
-        ├── src/locales/en/process.json
-        ├── src/locales/en/proofOfValue.json
-        ├── src/locales/en/selectedWork.json
-        ├── src/locales/en/skills.json
-        ├── src/locales/en/testimonials.json
-        ├── src/locales/en/usp.json
-        ├── src/locales/en/whyMe.json
-        ├── src/locales/vi/about.json
-        ├── src/locales/vi/beyondMyProfile.json
-        ├── src/locales/vi/beyondTheWork.json
-        ├── src/locales/vi/common.json
-        ├── src/locales/vi/finalCTA.json
-        ├── src/locales/vi/footer.json
-        ├── src/locales/vi/header.json
-        ├── src/locales/vi/hero.json
-        ├── src/locales/vi/insight.json
-        ├── src/locales/vi/journey.json
-        ├── src/locales/vi/process.json
-        ├── src/locales/vi/proofOfValue.json
-        ├── src/locales/vi/selectedWork.json
-        ├── src/locales/vi/skills.json
-        ├── src/locales/vi/testimonials.json
-        ├── src/locales/vi/usp.json
-        ├── src/locales/vi/whyMe.json
-    ├── src/main.jsx
-      ├── src/styles/motion.css
-      ├── src/styles/public.css
-      ├── src/styles/reset.css
-      ├── src/styles/tokens.css
-  ├── vite.config.js
+├── index.html         
+├── package.json        
+├── vite.config.js      
+├── PROJECT_TREE.txt
+├── README.md
+└── src/
+    ├── assets/
+    │   ├── fonts/
+    │   │   ├── Decofun-Regular.ttf
+    │   │   ├── Megascope-Max.woff2
+    │   │   └── README.md
+    │   ├── icons/
+    │   │   ├── bulb.png
+    │   │   ├── camera.png
+    │   │   ├── chart.png
+    │   │   ├── chat-bubble.png
+    │   │   ├── heart-regular-full.svg
+    │   │   ├── megaphone.png
+    │   │   ├── notebook.png
+    │   │   ├── paper-plane-regular-full.svg
+    │   │   ├── plant.png
+    │   │   ├── README.md
+    │   │   ├── rocket.png
+    │   │   ├── sparkle.png
+    │   │   ├── sparkling.png
+    │   │   ├── star-regular-full.svg
+    │   │   ├── star-solid-full.svg
+    │   │   └── target.png
+    │   └── images/
+    │       ├── hero-panda.webp
+    │       ├── hero-person.webp
+    │       └── README.md
+    ├── components/
+    │   ├── common/
+    │   │   ├── Button.jsx
+    │   │   ├── Container.jsx                    
+    │   │   ├── ScrollEffects.jsx                # progress bar, reveal, card glow
+    │   │   ├── SectionDecor.jsx                 
+    │   │   ├── SectionHeading.jsx               
+    │   │   └── SocialLinks.jsx
+    │   ├── layout/
+    │   │   ├── Footer/
+    │   │   │   └── footer.css
+    │   │   ├── Header/
+    │   │   │   ├── contact.css
+    │   │   │   └── header.css
+    │   │   ├── Footer.jsx
+    │   │   └── Header.jsx                       # navigation, language select, contact modal
+    │   └── sections/
+    │       ├── About/
+    │       │   ├── index.jsx
+    │       │   └── section.css
+    │       ├── EducationJourney/
+    │       │   ├── Clouds.js
+    │       │   ├── index.jsx
+    │       │   ├── Orbit.jsx
+    │       │   ├── SearchIntro.jsx
+    │       │   └── section.css
+    │       ├── Hero/
+    │       │   ├── index.jsx
+    │       │   ├── reveal.css
+    │       │   ├── RevealFigure.jsx
+    │       │   └── section.css
+    │       ├── SelectedWork/
+    │       │   ├── gallery.css
+    │       │   ├── index.jsx
+    │       │   ├── modal.css
+    │       │   ├── section.css                  
+    │       │   └── section.js                   
+    │       ├── Testimonials/
+    │       │   ├── index.jsx
+    │       │   ├── section.css
+    │       │   └── section.js                   
+    │       ├── WhyMe/
+    │       │   ├── index.jsx
+    │       │   └── section.css
+    │       ├── About.jsx                        # re-exports About/index.jsx
+    │       ├── Hero.jsx                         # re-exports Hero/index.jsx
+    │       ├── SelectedWork.jsx                 # re-exports SelectedWork/index.jsx
+    │       ├── Testimonials.jsx                 # re-exports Testimonials/index.jsx
+    │       └── WhyMe.jsx                        # re-exports WhyMe/index.jsx
+    ├── config/
+    │   └── languages.js
+    ├── data/
+    │   └── site.json
+    ├── hooks/
+    │   ├── usePointer.js                       
+    │   ├── useReducedMotion.js                 
+    │   └── useScrollProgress.js                
+    ├── locales/
+    │   ├── en/
+    │   │   ├── about.json
+    │   │   ├── beyondMyProfile.json
+    │   │   ├── common.json
+    │   │   ├── contact.json
+    │   │   ├── footer.json
+    │   │   ├── header.json
+    │   │   ├── hero.json
+    │   │   ├── journey.json
+    │   │   ├── selectedWork.json
+    │   │   ├── testimonials.json
+    │   │   └── whyMe.json
+    │   └── vi/
+    │       ├── about.json
+    │       ├── beyondMyProfile.json
+    │       ├── common.json
+    │       ├── contact.json
+    │       ├── footer.json
+    │       ├── header.json
+    │       ├── hero.json
+    │       ├── journey.json
+    │       ├── selectedWork.json
+    │       ├── testimonials.json
+    │       └── whyMe.json
+    ├── styles/
+    │   ├── motion.css
+    │   ├── public.css
+    │   ├── reset.css
+    │   ├── sections.css                         # shared section look, loaded last
+    │   └── tokens.css
+    ├── App.jsx                                  # page composition
+    ├── i18n.js                                  # i18next resources and namespaces
+    └── main.jsx                                 # entry point, global CSS order

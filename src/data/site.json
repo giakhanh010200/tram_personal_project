@@ -2,10 +2,25 @@
   "name": "Trâm Ngọc Trần",
   "brand": "trammiee.",
   "email": "hello@example.com",
+  "phone": "",
+  "location": "",
   "socials": [
-    { "label": "LinkedIn", "url": "https://www.linkedin.com/" },
-    { "label": "Behance", "url": "https://www.behance.net/" },
-    { "label": "Instagram", "url": "https://www.instagram.com/" }
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/"
+    },
+    {
+      "label": "Behance",
+      "url": "https://www.behance.net/"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/"
+    },
+    {
+      "label": "Beacons",
+      "url": "https://beacons.ai/"
+    }
   ],
   "resumeUrl": "/files/tram-resume.pdf"
 }

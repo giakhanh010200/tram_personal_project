@@ -19,6 +19,9 @@ function Card({ item, index, total, progress, reduced }) {
         <div className="why-copy">
           <h3>{item.title}</h3>
           <p>{item.text}</p>
+          {item.activities?.length > 0 && (
+            <ul className="why-activities">{item.activities.map((x) => <li key={x}>{x}</li>)}</ul>
+          )}
         </div>
         <motion.img
           src={ICONS[index % ICONS.length]}

@@ -1,6 +1,6 @@
 {
   "button": "Liên hệ",
-  "eyebrow": "LET'S START A CONVERSATION",
+  "eyebrow": "BẮT ĐẦU MỘT CUỘC TRÒ CHUYỆN",
   "title": "Mình cùng tạo nên điều ý nghĩa nhé.",
   "description": "Dù là một cơ hội công việc, dự án cộng tác hay kết nối học thuật, mình luôn sẵn lòng lắng nghe.",
   "name": "Tên của bạn",
@@ -15,5 +15,16 @@
   "message": "Lời nhắn",
   "send": "Soạn email",
   "note": "Biểu mẫu sẽ mở ứng dụng email mặc định của bạn để gửi tin nhắn.",
-  "close": "Đóng cửa sổ liên hệ"
+  "close": "Đóng cửa sổ liên hệ",
+  "orEmail": "Hoặc gửi thẳng tới",
+  "copyEmail": "Sao chép",
+  "copied": "Đã chép",
+  "channels": {
+    "email": "Email",
+    "phone": "Điện thoại",
+    "location": "Khu vực"
+  },
+  "followMe": "Kết nối với mình",
+  "availability": "",
+  "behanceNote": "xem các dự án khác"
 }

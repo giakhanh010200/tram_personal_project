@@ -1,16 +1,19 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, X, Send, ChevronDown } from "lucide-react";
+import { ArrowUpRight, X, Send, ChevronDown, Mail, Phone, MapPin } from "lucide-react";
 import { LANGUAGES } from "../../config/languages";
 import site from "../../data/site.json";
+import logo from "../../assets/images/logo-ldp.png";
 import "./Header/header.css";
+import "./Header/contact.css";
 
 export default function Header() {
   const { t, i18n } = useTranslation(["header", "common", "contact"]);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
+  const [copied, setCopied] = useState("");
   const [form, setForm] = useState({ name: "", email: "", purpose: "Work opportunity", message: "" });
 
   useEffect(() => {
@@ -18,6 +21,12 @@ export default function Header() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const openContact = () => setContactOpen(true);
+    window.addEventListener("open-contact", openContact);
+    return () => window.removeEventListener("open-contact", openContact);
   }, []);
 
   useEffect(() => {
@@ -44,6 +53,30 @@ export default function Header() {
     setForm((current) => ({ ...current, [name]: value }));
   };
 
+  const copyValue = async (key, value) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(key);
+      setTimeout(() => setCopied(""), 1800);
+    } catch {
+      setCopied("");
+    }
+  };
+
+  // chỉ hiện những kênh đã điền trong site.json
+  const channels = [
+    { key: "email", Icon: Mail, value: site.email, href: `mailto:${site.email}` },
+    site.phone && { key: "phone", Icon: Phone, value: site.phone, href: `tel:${site.phone.replace(/\s/g, "")}` },
+    site.location && { key: "location", Icon: MapPin, value: site.location }
+  ].filter(Boolean);
+
+  const PURPOSES = [
+    ["Work opportunity", "work"],
+    ["Project collaboration", "collaboration"],
+    ["Academic connection", "academic"],
+    ["Other", "other"]
+  ];
+
   const submitContact = (event) => {
     event.preventDefault();
     const subject = encodeURIComponent(`[Portfolio] ${form.purpose}`);
@@ -57,7 +90,9 @@ export default function Header() {
     <>
       <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
         <nav className="container site-container navbar navbar-expand-lg">
-          <a className="navbar-brand brand-mark" href="#top" onClick={() => setOpen(false)}>{site.brand}</a>
+          <a className="navbar-brand brand-mark" href="#top" onClick={() => setOpen(false)}>
+            <img src={logo} alt={site.brand} />
+          </a>
 
           <button
             className="mobile-menu-toggle"
@@ -118,52 +153,87 @@ export default function Header() {
               role="dialog"
               aria-modal="true"
               aria-labelledby="contact-modal-title"
-              initial={{ opacity: 0, y: 28, scale: 0.97 }}
+              initial={{ opacity: 0, y: 60, scale: 0.92 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 18, scale: 0.98 }}
-              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ type: "spring", stiffness: 230, damping: 24 }}
             >
-              <div className="contact-modal-topline">
+              <aside className="contact-aside">
                 <span className="eyebrow">{t("contact:eyebrow")}</span>
+                <h2 id="contact-modal-title">{t("contact:title")}</h2>
+                <p><b>{site.name}</b></p>
+                <p>{t("contact:description")}</p>
+                {t("contact:availability") && (
+                  <p className="contact-status"><i />{t("contact:availability")}</p>
+                )}
+
+                <ul className="contact-channels">
+                  {channels.map(({ key, Icon, value, href }) => (
+                    <li key={key}>
+                      <span className="channel-icon"><Icon size={18} /></span>
+                      <div>
+                        <small>{t(`contact:channels.${key}`)}</small>
+                        {href ? <a href={href}>{value}</a> : <span>{value}</span>}
+                      </div>
+                      {key !== "location" && (
+                        <button type="button" onClick={() => copyValue(key, value)}>
+                          {copied === key ? t("contact:copied") : t("contact:copyEmail")}
+                        </button>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="contact-socials">
+                  <small>{t("contact:followMe")}</small>
+                  <div>
+                    {site.socials.map((item) => (
+                      <a key={item.label} href={item.url} target="_blank" rel="noreferrer">{item.label}{item.label === "Behance" && ` · ${t("contact:behanceNote")}`} <ArrowUpRight size={13} /></a>
+                    ))}
+                  </div>
+                </div>
+                <i className="contact-plane" aria-hidden="true" />
+              </aside>
+
+              <div className="contact-main">
                 <button className="contact-close" type="button" onClick={() => setContactOpen(false)} aria-label={t("contact:close")}>
                   <X size={20} />
                 </button>
-              </div>
-
-              <div className="contact-modal-intro">
-                <h2 id="contact-modal-title">{t("contact:title")}</h2>
-                <p>{t("contact:description")}</p>
-              </div>
-
-              <form className="contact-form" onSubmit={submitContact}>
-                <div className="contact-form-row">
+                <form className="contact-form" onSubmit={submitContact}>
+                  <div className="contact-form-row">
+                    <label>
+                      <span>{t("contact:name")}</span>
+                      <input name="name" value={form.name} onChange={updateField} required autoComplete="name" autoFocus />
+                    </label>
+                    <label>
+                      <span>{t("contact:email")}</span>
+                      <input name="email" type="email" value={form.email} onChange={updateField} required autoComplete="email" />
+                    </label>
+                  </div>
+                  <fieldset className="contact-purpose">
+                    <legend>{t("contact:purpose")}</legend>
+                    {PURPOSES.map(([value, key]) => (
+                      <button
+                        key={value}
+                        type="button"
+                        className={form.purpose === value ? "is-active" : ""}
+                        aria-pressed={form.purpose === value}
+                        onClick={() => setForm((current) => ({ ...current, purpose: value }))}
+                      >
+                        {t(`contact:purposeOptions.${key}`)}
+                      </button>
+                    ))}
+                  </fieldset>
                   <label>
-                    <span>{t("contact:name")}</span>
-                    <input name="name" value={form.name} onChange={updateField} required autoComplete="name" />
+                    <span>{t("contact:message")}</span>
+                    <textarea name="message" rows="5" value={form.message} onChange={updateField} required />
                   </label>
-                  <label>
-                    <span>{t("contact:email")}</span>
-                    <input name="email" type="email" value={form.email} onChange={updateField} required autoComplete="email" />
-                  </label>
-                </div>
-                <label>
-                  <span>{t("contact:purpose")}</span>
-                  <select name="purpose" value={form.purpose} onChange={updateField}>
-                    <option value="Work opportunity">{t("contact:purposeOptions.work")}</option>
-                    <option value="Project collaboration">{t("contact:purposeOptions.collaboration")}</option>
-                    <option value="Academic connection">{t("contact:purposeOptions.academic")}</option>
-                    <option value="Other">{t("contact:purposeOptions.other")}</option>
-                  </select>
-                </label>
-                <label>
-                  <span>{t("contact:message")}</span>
-                  <textarea name="message" rows="4" value={form.message} onChange={updateField} required />
-                </label>
-                <button className="contact-submit" type="submit">
-                  {t("contact:send")} <Send size={16} />
-                </button>
-                <p className="contact-form-note">{t("contact:note")}</p>
-              </form>
+                  <button className="contact-submit" type="submit">
+                    {t("contact:send")} <Send size={16} />
+                  </button>
+                  <p className="contact-form-note">{t("contact:note")}</p>
+                </form>
+              </div>
             </motion.section>
           </motion.div>
         )}

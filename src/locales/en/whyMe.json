@@ -4,15 +4,24 @@
   "items": [
     {
       "title": "Think strategically",
-      "text": "Start with goals, insight and context rather than chasing formats."
+      "text": "Start with goals, insight and context rather than chasing formats.",
+      "activities": [
+        "Supporting activity (coming soon)"
+      ]
     },
     {
       "title": "Create intentionally",
-      "text": "Every content and visual choice should serve a clear message."
+      "text": "Every content and visual choice should serve a clear message.",
+      "activities": [
+        "Supporting activity (coming soon)"
+      ]
     },
     {
       "title": "Keep growing",
-      "text": "Learn, experiment and adapt through real feedback."
+      "text": "Learn, experiment and adapt through real feedback.",
+      "activities": [
+        "Supporting activity (coming soon)"
+      ]
     }
   ]
 }

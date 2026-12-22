@@ -119,7 +119,9 @@ export default function Testimonials() {
                   >
                     {item ? (
                       <>
+                        {item.rating > 0 && <span className="note-stars" aria-label={`${item.rating}/5`}>{"★".repeat(Math.min(5, Math.round(item.rating)))}{"☆".repeat(Math.max(0, 5 - Math.round(item.rating)))}</span>}
                         <blockquote>{item.quote}</blockquote>
+                        {item.criteria?.length > 0 && <p className="note-tags">{item.criteria.map((c) => <span key={c}>{c}</span>)}</p>}
                         <figcaption><b>{item.name}</b><span>{item.role}</span></figcaption>
                       </>
                     ) : n === 0 ? (

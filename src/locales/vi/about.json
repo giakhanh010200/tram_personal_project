@@ -24,5 +24,55 @@
   "imageAlt": "Chân dung Trâm",
   "idHello": "XIN CHÀO, MÌNH TÊN LÀ",
   "idName": "Trâm",
-  "idRole": "Digital Marketing × Sáng tạo"
+  "idRole": "Digital Marketing × Sáng tạo",
+  "stats": [
+    {
+      "value": "00+",
+      "label": "Chiến dịch"
+    },
+    {
+      "value": "00+",
+      "label": "Nội dung"
+    },
+    {
+      "value": "00+",
+      "label": "Sự kiện"
+    }
+  ],
+  "process": [
+    "Nghiên cứu",
+    "Chiến lược",
+    "Lập kế hoạch",
+    "Thực hiện",
+    "Quản lý",
+    "Đánh giá"
+  ],
+  "skills": [
+    {
+      "title": "Kỹ năng cứng",
+      "items": [
+        "Đang cập nhật"
+      ]
+    },
+    {
+      "title": "Kỹ năng mềm",
+      "items": [
+        "Đang cập nhật"
+      ]
+    },
+    {
+      "title": "Công cụ",
+      "items": [
+        "Đang cập nhật"
+      ]
+    },
+    {
+      "title": "Ngôn ngữ",
+      "items": [
+        "Đang cập nhật"
+      ]
+    }
+  ],
+  "processTitle": "Cách mình làm việc",
+  "skillsTitle": "Hành trang của mình"
 }

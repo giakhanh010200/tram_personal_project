@@ -24,5 +24,55 @@
   "imageAlt": "Portrait of Trâm",
   "idHello": "HELLO, MY NAME IS",
   "idName": "Trâm",
-  "idRole": "Digital Marketing × Creative"
+  "idRole": "Digital Marketing × Creative",
+  "stats": [
+    {
+      "value": "00+",
+      "label": "Campaigns"
+    },
+    {
+      "value": "00+",
+      "label": "Content pieces"
+    },
+    {
+      "value": "00+",
+      "label": "Events"
+    }
+  ],
+  "process": [
+    "Research",
+    "Strategy",
+    "Planning",
+    "Execution",
+    "Management",
+    "Evaluation"
+  ],
+  "skills": [
+    {
+      "title": "Hard skills",
+      "items": [
+        "Coming soon"
+      ]
+    },
+    {
+      "title": "Soft skills",
+      "items": [
+        "Coming soon"
+      ]
+    },
+    {
+      "title": "Tools",
+      "items": [
+        "Coming soon"
+      ]
+    },
+    {
+      "title": "Languages",
+      "items": [
+        "Coming soon"
+      ]
+    }
+  ],
+  "processTitle": "How I work",
+  "skillsTitle": "My toolkit"
 }

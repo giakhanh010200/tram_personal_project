@@ -211,10 +211,10 @@ export default function SelectedWork() {
                 )}
 
                 <div className="project-modal-details">
-                    {["challenge", "objective", "strategy", "execution", "result"].map((key) => selectedProject[key] ? (
+                    {[["research", "challenge"], ["strategy"], ["planning", "objective"], ["execution"], ["management"], ["evaluation", "result"], ["lesson"]].map(([key, old]) => (selectedProject[key] || selectedProject[old]) ? (
                       <article className="project-detail-block" key={key}>
                         <h3>{t(key)}</h3>
-                        <p>{selectedProject[key]}</p>
+                        <p>{selectedProject[key] || selectedProject[old]}</p>
                       </article>
                     ) : null)}
                 </div>

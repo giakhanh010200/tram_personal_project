@@ -314,5 +314,10 @@
   "tools": "Tools & platforms",
   "client": "Client",
   "team": "Team",
-  "timeline": "Timeline"
+  "timeline": "Timeline",
+  "research": "Research",
+  "planning": "Planning",
+  "management": "Management",
+  "evaluation": "Evaluation",
+  "lesson": "Lessons learned"
 }

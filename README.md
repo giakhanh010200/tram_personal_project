@@ -1,6 +1,6 @@
 # Trammiee Landing Page
 
-React + Vite starter based on the supplied **Trammiee Landing Page UX/UI & Motion Blueprint**.
+Single-page portfolio built with React and Vite, in Vietnamese (default) and English.
 
 ## Requirements
 
@@ -21,104 +21,87 @@ npm run build
 npm run preview
 ```
 
-## Architecture decisions
+## Stack
 
-- **React + Vite**: app foundation.
-- **Bootstrap 5**: responsive grid and utility classes. Custom design remains in local CSS.
-- **i18next + react-i18next**: locale management. Translation/content lives in JSON under `src/locales/{locale}/translation.json`.
-- **Motion for React**: component-level reveal, stagger, hover and tab transitions.
-- **GSAP + ScrollTrigger**: intentionally optional. Add only for signature scrub/pin moments (Hero zoom, Process progress, optional horizontal project rail).
-- **lucide-react**: optional lightweight icon set used for simple UI icons.
+- **React + Vite**
+- **Bootstrap 5** (CSS only): grid and layout utilities
+- **i18next + react-i18next**: localisation
+- **Motion** (`motion/react`): scroll-linked, drag and transition animation
+- **lucide-react**: interface icons
+
+Some effects are hand-written with CSS, SVG, canvas and `IntersectionObserver`.
+
+## Page structure
+
+Order as rendered by `src/App.jsx`:
+
+| Part | Anchor | Content namespace | What it does |
+| --- | --- | --- | --- |
+| `ScrollEffects` | | | Scroll progress bar, card reveal and pointer glow |
+| `Header` | | `header`, `contact` | Navigation, language select, contact modal |
+| `Hero` | `#top` | `hero`, `common` | Canvas brush reveal between two portraits, marquee, floating icons, CV download |
+| `About` | `#about` | `about` | Mood board with flip cards (draggable from 992px) |
+| `EducationJourney` | `#journey` | `journey`, `beyondMyProfile` | Typed search intro, clouds, curved timeline with a paper plane |
+| `SelectedWork` | `#work` | `selectedWork` | Project reel (pinned horizontal scroll from 992px) and case-study modal |
+| `WhyMe` | `#why` | `whyMe` | Stacking cards |
+| `Testimonials` | `#testimonials` | `testimonials` | Hanging notes, floating reactions, envelope email CTA |
+| `Footer` | | `footer` | Brand, social links, back to top |
+
+The contact form has no backend. Submitting it opens the visitor's email app through a `mailto:` link.
+
+## Where to edit
+
+- **Text and projects:** `src/locales/{vi,en}/<namespace>.json`. Keep the same keys in both languages.
+- **Name, brand, email, phone, location, socials, CV link:** `src/data/site.json`. Phone and location are hidden in the contact modal while empty.
+- **CV file:** `resumeUrl` points to `/files/tram-resume.pdf`, so place it at `public/files/tram-resume.pdf`.
+- **Hero portraits:** `src/assets/images/hero-person.webp` and `hero-panda.webp`. Keep the same aspect ratio so the layers line up.
+- **Layout and styling:** each section folder under `src/components/sections/`.
+
+### Timeline entries
+
+The timeline lists education first, then experience:
+
+- Education comes from the tab in `beyondMyProfile.json` whose `label` contains `Education` or `Học vấn`. Other tabs are not shown.
+- Experience comes from `items` in `journey.json`.
+
+### Projects
+
+Each entry in `projects` (`selectedWork.json`) accepts `id`, `title`, `category`, `period`, `role`, `outcome`, `link`, `client`, `team`, `timeline`, `coverImage`, `coverAlt`, `metrics`, `challenge`, `objective`, `strategy`, `execution`, `result`, `tools` and `blocks`.
+
+- `blocks` supports `image` (`src`, `alt`, `caption`, `layout`), `text` (`value`) and `heading` (`value`).
+- An empty `coverImage` shows the project number instead.
+- Image paths such as `/images/project-1-overview.png` are served from `public/images/`.
+- Metrics without a `value` are hidden.
+- A `visible: false` flag has no effect at present.
 
 ## Add another language
 
-1. Create `src/locales/{localeCode}/translation.json`.
-2. Copy the same JSON key structure from `en/translation.json`.
-3. Register the locale in `src/i18n.js` under `resources`.
-4. Add the locale code and display label in `src/config/languages.js`.
+1. Copy `src/locales/en/` to `src/locales/{code}/` and translate the values.
+2. In `src/i18n.js`, import the files, add them to `resources` and add the code to `supportedLngs`.
+3. Add the language to `src/config/languages.js`.
+4. Update the text that lives in components:
+   - `EducationJourney/index.jsx`: `QUERY`, `TYPE` and the Education tab pattern.
+   - `About/index.jsx`: the `KEYWORDS` highlight pattern.
 
-No section component needs to be edited when adding a language, provided the JSON schema stays consistent.
+## Styling
 
-## Where to edit content
+Global load order (`src/main.jsx`): Bootstrap → `reset.css` → `tokens.css` → `public.css` → `motion.css` → `sections.css`. Component CSS is imported by each component.
 
-- Main portfolio content: section namespaces under `src/locales/{locale}/`.
-- Example: `src/locales/vi/hero.json` and `src/locales/en/hero.json`.
-- Site-level email/social links: `src/data/site.json`.
-- Language list: `src/config/languages.js`; namespace registration: `src/i18n.js`.
-- Section presentation: each section's own `index.jsx` and `section.css`.
-- Section-specific interaction logic: `section.js` in the relevant section folder.
+Fonts:
 
-## CSS loading order
+- Self-hosted: Megascope Max and Decofun (`src/assets/fonts/`)
+- Google Fonts, imported from CSS: Bricolage Grotesque, Montserrat, Dancing Script
 
-`reset.css` → `tokens.css` → `bootstrap` → `public.css` → component/section CSS.
-
-Keep Bootstrap first for layout primitives; local CSS after it for brand overrides. Do not put section-specific selectors in `public.css`.
-
-## Motion rules
+## Motion guidelines
 
 - Prefer `transform` and `opacity`.
-- Honor `prefers-reduced-motion`.
-- No scroll hijacking.
-- Hover-only interactions must have a tap/click alternative.
-- Mobile Process uses a vertical timeline; no pinning.
-- The static content must remain understandable if animation is disabled.
+- Honor `prefers-reduced-motion` in new effects.
+- Hover-only interactions need a tap or click alternative.
+- Content must stay readable with animation disabled.
 
 ## Before publishing
 
-Replace demo images, sample email, sample project metrics, credentials and testimonials with verified content. The blueprint explicitly says not to invent results, client logos, testimonials, research impact or leadership claims.
-
-
-## Optional GSAP enhancement
-
-GSAP is deliberately not part of the default dependency list because most interactions are handled by Motion + CSS.
-Add it only when implementing the pinned Process progress, scrubbed Hero zoom, or a justified desktop-only horizontal project rail:
-
-```bash
-npm install gsap @gsap/react
-```
-
-Suggested integration points:
-- `src/components/sections/Hero/section.js` — scrubbed hero image zoom (only if needed).
-- `src/components/sections/Process/section.js` — desktop pinned progress line; mobile must remain a normal vertical timeline.
-- `src/components/sections/SelectedWork/section.js` — optional horizontal gallery on desktop.
-
-Register `ScrollTrigger` inside the component effect and always clean up the GSAP context on unmount. Do not add a second animation system to an interaction already handled by Motion.
-
-Official docs:
-- GSAP: https://gsap.com/docs/v3/Installation/
-- GSAP React guide: https://gsap.com/resources/React/
-- ScrollTrigger: https://gsap.com/docs/v3/Plugins/ScrollTrigger/
-
-
-## Locale JSON organisation
-
-Each locale contains one JSON file per section/functional area:
-
-```text
-src/locales/
-├── vi/
-│   ├── common.json
-│   ├── header.json
-│   ├── hero.json
-│   ├── insight.json
-│   ├── about.json
-│   ├── usp.json
-│   ├── skills.json
-│   ├── process.json
-│   ├── selectedWork.json
-│   ├── proofOfValue.json
-│   ├── beyondTheWork.json
-│   ├── journey.json
-│   ├── beyondMyProfile.json
-│   ├── whyMe.json
-│   ├── testimonials.json
-│   ├── finalCTA.json
-│   └── footer.json
-└── en/
-    └── (same filenames and JSON keys)
-```
-
-Components load their own namespace with `useTranslation("hero")`, `useTranslation("skills")`, etc.
-Header loads both `header` and `common`. Keep the same keys in every locale to avoid missing translations.
-To add a language, create all namespace JSON files, import them in `src/i18n.js`, add the locale resource object and register the language in `src/config/languages.js`.
-# tram_personal_project
+- Replace the sample email and the generic social links in `site.json`.
+- Replace placeholder education, experience and project content, and add project images.
+- Add the CV file.
+- Publish only verified results, metrics and testimonials.

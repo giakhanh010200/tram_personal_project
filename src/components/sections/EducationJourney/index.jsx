@@ -37,7 +37,7 @@ export default function EducationJourney() {
   const education = list("beyondMyProfile:tabs").find((tab) => /education|học vấn/i.test(tab.label || ""))?.items || [];
   const entries = [
     ...education.map((i) => ({ year: i.period, title: i.title, text: i.description, place: i.place, type: "education" })),
-    ...list("journey:items").map((i) => ({ year: i.year, title: i.title, text: i.text, type: "journey" }))
+    ...list("journey:items").map((i) => ({ year: i.year, title: i.title, text: i.text, place: i.place, lesson: i.lesson, result: i.result, type: "journey" }))
   ];
   const labels = TYPE[i18n.resolvedLanguage] || TYPE.en;
 
@@ -204,6 +204,9 @@ export default function EducationJourney() {
                 <h3>{item.title}</h3>
                 {item.place && <small>{item.place}</small>}
                 <p>{item.text}</p>
+                {["lesson", "result"].map((key) => item[key] && (
+                  <p key={key}><b>{t(`journey:${key}Label`)}:</b> {item[key]}</p>
+                ))}
               </div>
             </article>
           ))}

@@ -357,3 +357,12 @@
     transition: none;
   }
 }
+
+.site-header .brand-mark img {
+  display: block;
+  height: 40px;
+  width: auto;
+}
+@media (max-width: 767px) {
+  .site-header .brand-mark img { height: 34px; }
+}

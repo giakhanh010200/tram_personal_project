@@ -84,3 +84,42 @@
 .mood-id-icon--1 { left: 8%; top: 7%; rotate: -12deg; }
 .mood-id-icon--2 { right: 8%; bottom: 17%; rotate: 12deg; }
 .mood-id-code { position: absolute; left: 12%; right: 12%; bottom: 7%; height: 26px; background: repeating-linear-gradient(90deg, var(--wine) 0 2px, transparent 2px 5px, var(--wine) 5px 6px, transparent 6px 11px); opacity: .55; }
+.about-float{position:relative;max-width:1500px;height:270px;margin:56px auto 8px}
+.float-slot{position:absolute;animation:floaty 5s ease-in-out infinite}
+.float-slot--1{left:5%;top:30px}.float-slot--2{left:24%;top:120px;animation-duration:6.2s;animation-delay:-2s}.float-slot--3{left:45%;top:10px;animation-duration:5.6s;animation-delay:-1s}
+.float-slot--kit{right:3%;top:0;width:min(430px,46%);animation-duration:6.6s;animation-delay:-3s}
+.float-stat{--note:#f6d5d0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:190px;aspect-ratio:1;padding:12px;border-radius:50% 47% 50% 46%/47% 50% 46% 50%;text-align:center;background:radial-gradient(circle at 30% 25%,#fff8,transparent 45%),var(--note);box-shadow:0 18px 38px rgba(60,30,35,.14),inset 0 -10px 22px rgba(122,36,56,.1);cursor:grab}
+.float-stat--2{--note:#cfe0ef;width:165px}.float-stat--3{--note:#fbe9b7}
+.float-stat b{display:block;font:700 clamp(3rem,5vw,4rem)/1 "Dancing Script",cursive;color:var(--wine)}
+.float-stat>span{display:block;margin-top:4px;font-weight:700;font-size:.9rem}
+.float-stat::after{content:"✦";position:absolute;top:18%;right:16%;color:var(--wine);animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.2;scale:.6}}
+.float-kit{position:relative;padding:34px 26px 24px;background:#fffdfb repeating-linear-gradient(transparent 0 31px,rgba(135,175,203,.25) 31px 32px);border-radius:6px;box-shadow:0 22px 48px rgba(60,30,35,.16);rotate:2deg;cursor:grab}
+.float-kit::before{content:"";position:absolute;top:-13px;left:calc(50% - 60px);width:120px;height:28px;rotate:-3deg;background:rgba(235,197,192,.85)}
+.float-kit h3{margin:0 0 12px;font:700 2rem/1.1 "Dancing Script",cursive;color:var(--wine)}
+.kit-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.kit-tabs button{padding:5px 14px;border:2px solid #fff;border-radius:50px;background:var(--blush);font:700 .78rem var(--font-body);box-shadow:0 5px 12px rgba(60,30,35,.1);transition:background .2s,color .2s,rotate .2s}
+.kit-tabs button:nth-child(even){background:#cfe0ef}
+.kit-tabs button:hover{rotate:-4deg}
+.kit-tabs button.is-on{background:var(--wine);color:#fff}
+.float-kit p{display:flex;flex-wrap:wrap;gap:8px;min-height:72px;margin:0;align-content:flex-start}
+.float-kit p span{padding:4px 14px;border-radius:50px;background:#fbe9b7;font-size:.85rem;font-weight:600}
+.about-script{display:block;width:fit-content;margin:88px auto 24px;padding-bottom:10px;rotate:-2deg;font:700 clamp(2rem,4vw,3.2rem)/1.2 "Dancing Script",cursive;color:var(--wine);background:linear-gradient(var(--blush),var(--blush)) 0 78%/100% .28em no-repeat}
+.about-bubbles{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;--b:clamp(120px,12.8vw,200px);gap:10px clamp(24px,3vw,56px);max-width:1500px;margin:0 auto;padding:40px 0 50px;list-style:none;overflow:visible}
+.bubble{--s:150px;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:var(--s);aspect-ratio:1;border-radius:50%;text-align:center;font-weight:700;font-size:clamp(.9rem,1.15vw,1.1rem);cursor:pointer;border:2px solid rgba(255,255,255,.9);background:radial-gradient(circle at 28% 24%,#fff 0 7%,transparent 8%),radial-gradient(circle at 35% 30%,rgba(255,255,255,.75),rgba(235,197,192,.5) 55%,rgba(175,200,223,.6));box-shadow:inset 0 -14px 26px rgba(122,36,56,.14),inset 0 10px 18px rgba(255,255,255,.7),0 18px 34px rgba(122,36,56,.14);animation:bubbleBob calc(4s + var(--i) * .5s) ease-in-out infinite alternate;translate:0 var(--y,0px)}
+.bubble:nth-child(1){--s:calc(var(--b)*1)}.bubble:nth-child(2){--s:calc(var(--b)*.82);--y:calc(var(--b)*.24)}.bubble:nth-child(3){--s:calc(var(--b)*.95);--y:calc(var(--b)*-.1)}.bubble:nth-child(4){--s:calc(var(--b)*.86);--y:calc(var(--b)*.28)}.bubble:nth-child(5){--s:calc(var(--b)*1)}.bubble:nth-child(6){--s:calc(var(--b)*.84);--y:calc(var(--b)*.18)}
+.bubble:nth-child(even){background:radial-gradient(circle at 28% 24%,#fff 0 7%,transparent 8%),radial-gradient(circle at 35% 30%,rgba(255,255,255,.75),rgba(175,200,223,.55) 55%,rgba(235,197,192,.55))}
+.bubble i{font:700 clamp(2rem,2.8vw,2.8rem)/1 "Dancing Script",cursive;font-style:normal;color:var(--wine)}
+@keyframes bubbleBob{from{margin-top:-8px}to{margin-top:12px}}
+.bubble-rise{position:absolute;bottom:20px;left:calc(var(--k) * 11% + 3%);width:calc(8px + var(--k) % 4 * 6px);aspect-ratio:1;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:rgba(175,200,223,.35);animation:riseUp calc(6s + var(--k) * .7s) ease-in infinite;animation-delay:calc(var(--k) * -1.3s);pointer-events:none}
+@keyframes riseUp{from{translate:0 0;opacity:0}15%{opacity:1}to{translate:20px -330px;opacity:0}}
+@media(max-width:991px){
+  .about-float{display:flex;flex-wrap:wrap;justify-content:center;gap:20px 14px;height:auto;margin-top:40px}
+  .float-slot{position:static}
+  .float-slot--kit{width:100%;max-width:460px;order:5}
+  .float-stat,.float-stat--2{width:108px;padding:6px;border-radius:50%}
+  .float-stat b{font-size:2.3rem}.float-stat>span{font-size:.7rem}.float-stat::after{display:none}
+  .bubble{--s:118px !important;--y:0px !important;font-size:.8rem}
+  .about-bubbles{gap:10px 14px}
+}
+@media(prefers-reduced-motion:reduce){.float-slot,.float-stat::after,.bubble,.bubble-rise{animation:none}.bubble-rise{display:none}}

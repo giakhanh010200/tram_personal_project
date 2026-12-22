@@ -309,10 +309,15 @@
   "challenge": "Thách thức",
   "objective": "Mục tiêu",
   "strategy": "Chiến lược",
-  "execution": "Triển khai",
+  "execution": "Thực hiện",
   "result": "Kết quả",
   "tools": "Công cụ & nền tảng",
   "client": "Khách hàng",
   "team": "Đội ngũ",
-  "timeline": "Thời gian"
+  "timeline": "Thời gian",
+  "research": "Nghiên cứu",
+  "planning": "Lập kế hoạch",
+  "management": "Quản lý",
+  "evaluation": "Đánh giá",
+  "lesson": "Bài học kinh nghiệm"
 }
