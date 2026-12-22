@@ -29,6 +29,14 @@ export default function ScrollEffects() {
   }, [i18n.resolvedLanguage]);
 
   useEffect(() => {
+    const watcher = new IntersectionObserver((entries) => {
+      entries.forEach((e) => e.target.toggleAttribute("data-offscreen", !e.isIntersecting));
+    }, { rootMargin: "150px" });
+    document.querySelectorAll("section, footer").forEach((el) => watcher.observe(el));
+    return () => watcher.disconnect();
+  }, []);
+
+  useEffect(() => {
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       bar.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;

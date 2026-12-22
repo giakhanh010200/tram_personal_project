@@ -6,8 +6,8 @@ import site from "../../../data/site.json";
 import planeSvg from "../../../assets/icons/paper-plane-regular-full.svg";
 import heartSvg from "../../../assets/icons/heart-regular-full.svg";
 import starSolidSvg from "../../../assets/icons/star-solid-full.svg";
-import sparkleIcon from "../../../assets/icons/sparkle.png";
-import chatIcon from "../../../assets/icons/chat-bubble.png";
+import sparkleIcon from "../../../assets/icons/sparkle.webp";
+import chatIcon from "../../../assets/icons/chat-bubble.webp";
 import "./section.css";
 
 const NOTE_COLORS = ["#f6d5d0", "#cfe0ef", "#fbe9b7", "#f3dcea"];

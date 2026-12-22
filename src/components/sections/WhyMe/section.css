@@ -47,7 +47,7 @@
 /* Nền đậm phát sáng, tan dần ở hai đầu để không tạo đường cắt */
 .why-aura { position: absolute; inset: 0; z-index: -1; pointer-events: none;
   -webkit-mask-image: linear-gradient(transparent, #000 32vh, #000 calc(100% - 32vh), transparent); mask-image: linear-gradient(transparent, #000 32vh, #000 calc(100% - 32vh), transparent); }
-.why-aura i { position: sticky; display: block; width: 60vw; height: 60vw; margin-left: -20vw; top: 10vh; border-radius: 50%; filter: blur(110px); opacity: .5; }
+.why-aura i { position: sticky; display: block; width: 60vw; height: 60vw; margin-left: -20vw; top: 10vh; border-radius: 50%; background: radial-gradient(circle closest-side, currentColor, transparent); opacity: .5; }
 .why-aura i + i { margin-left: auto; margin-right: -20vw; top: 40vh; }
 .why-section.section-pad .why-head h2 { background: none; animation: none; color: #fff7f3 !important; text-shadow: 0 0 40px rgba(242,154,168,.6); }
 .why-section.section-pad .why-head .eyebrow { color: #f6d5d0; }

@@ -2,11 +2,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { GraduationCap, Sparkles } from "lucide-react";
-import notebookIcon from "../../../assets/icons/notebook.png";
-import bulbIcon from "../../../assets/icons/bulb.png";
-import rocketIcon from "../../../assets/icons/rocket.png";
-import plantIcon from "../../../assets/icons/plant.png";
-import sparklingIcon from "../../../assets/icons/sparkling.png";
+import notebookIcon from "../../../assets/icons/notebook.webp";
+import bulbIcon from "../../../assets/icons/bulb.webp";
+import rocketIcon from "../../../assets/icons/rocket.webp";
+import plantIcon from "../../../assets/icons/plant.webp";
+import sparklingIcon from "../../../assets/icons/sparkling.webp";
 import { Orbit, SIDES } from "./Orbit";
 import SearchIntro from "./SearchIntro";
 import { CLOUD_IMAGES, SKY } from "./Clouds";
@@ -122,8 +122,20 @@ export default function EducationJourney() {
       setLit(nodes.current.filter((node) => node.y <= target + 2).length);
     };
     update();
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
+    let raf = 0;
+    let on = true;
+    const onScroll = () => {
+      if (!on || raf) return;
+      raf = requestAnimationFrame(() => { raf = 0; update(); });
+    };
+    const watcher = new IntersectionObserver(([entry]) => { on = entry.isIntersecting; update(); }, { rootMargin: "200px" });
+    watcher.observe(trail.current);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      watcher.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
   }, [size]);
 
   return (

@@ -44,8 +44,8 @@
 
 .site-header.is-scrolled {
   background: rgba(250, 246, 243, .58);
-  backdrop-filter: blur(22px) saturate(155%);
-  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
 
   border-bottom: 1px solid rgba(255,255,255,.48);
   box-shadow: 0 8px 30px rgba(48,22,35,.045);
@@ -76,6 +76,12 @@
 
 .site-header .brand-mark:hover {
   transform: translateY(-2px);
+}
+
+.site-header .brand-mark img {
+    display: block;
+    height: 40px;
+    width: auto;
 }
 
 /* DESKTOP MENU CENTER */
@@ -298,8 +304,8 @@
     border-radius: 22px;
 
     background: rgba(250,246,243,.84);
-    backdrop-filter: blur(24px) saturate(160%);
-    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
 
     box-shadow: 0 18px 50px rgba(48,22,35,.12);
   }
@@ -356,13 +362,4 @@
   .site-header .header-links a {
     transition: none;
   }
-}
-
-.site-header .brand-mark img {
-  display: block;
-  height: 40px;
-  width: auto;
-}
-@media (max-width: 767px) {
-  .site-header .brand-mark img { height: 34px; }
 }

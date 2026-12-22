@@ -1,9 +1,9 @@
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import targetIcon from "../../../assets/icons/target.png";
-import bulbIcon from "../../../assets/icons/bulb.png";
-import plantIcon from "../../../assets/icons/plant.png";
+import targetIcon from "../../../assets/icons/target.webp";
+import bulbIcon from "../../../assets/icons/bulb.webp";
+import plantIcon from "../../../assets/icons/plant.webp";
 import "./section.css";
 
 const ICONS = [targetIcon, bulbIcon, plantIcon];
@@ -51,8 +51,8 @@ export default function WhyMe() {
   return (
     <section className="why-section section-pad" id="why">
       <motion.div className="why-aura" style={{ backgroundColor: aura }} aria-hidden="true">
-        <motion.i style={{ backgroundColor: glow }} />
-        <motion.i style={{ backgroundColor: glow }} />
+        <motion.i style={{ color: glow }} />
+        <motion.i style={{ color: glow }} />
       </motion.div>
       <div className="container site-container">
         <header className="why-head">

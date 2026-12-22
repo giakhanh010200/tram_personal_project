@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { animate, motion, useInView, useReducedMotion } from "motion/react";
-import targetIcon from "../../../assets/icons/target.png";
-import bulbIcon from "../../../assets/icons/bulb.png";
+import targetIcon from "../../../assets/icons/target.webp";
+import bulbIcon from "../../../assets/icons/bulb.webp";
 import "./section.css";
 
 const KEYWORDS = /(chiến lược|nội dung|thiết kế|strategy|content|design)/i;
